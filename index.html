@@ -380,6 +380,93 @@
       font-size: 0.88rem;
     }
 
+
+    .focus-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .focus-tags span {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .section-kicker,
+    .publication-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .publication-card {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface-soft);
+    }
+
+    .publication-primary {
+      border-color: rgba(215, 180, 106, 0.4);
+      background: linear-gradient(180deg, rgba(215, 180, 106, 0.07), var(--surface-soft));
+    }
+
+    .publication-card h3 {
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .publication-card p {
+      margin: 13px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .flow-hint {
+      font-size: 0.85rem;
+      margin: 14px 0 5px;
+    }
+
+    .single-flow:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+
     @media (max-width: 820px) {
       nav {
         position: static;
@@ -390,7 +477,8 @@
         flex-direction: column;
       }
 
-      .grid-3 {
+      .grid-3,
+      .publication-grid {
         grid-template-columns: 1fr;
       }
 
@@ -419,6 +507,10 @@
         border-radius: 18px;
       }
 
+      .publication-card {
+        padding: 20px;
+      }
+
       section {
         margin-top: 44px;
       }
@@ -439,9 +531,10 @@
     <div class="nav-inner">
       <a class="brand" href="#top">SungSoo In</a>
       <div class="nav-links">
-        <a href="#athena">Athena</a>
+        <a href="#athena">Overview</a>
+        <a href="#publications">Publications</a>
         <a href="#architecture">Architecture</a>
-        <a href="#engagement">Engagement</a>
+        <a href="#engagement">Research</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -458,7 +551,12 @@
         <div class="project-label">Featured Project · Architecture v0.3 · Position Paper v0.5</div>
         <h2>Athena Governance Architecture</h2>
         <p class="subtitle"><strong>Numeric Checklists, Individual Judgment, and Bounded AI Participation.</strong></p>
-        <p class="subtitle">Athena preserves each participant's separate numeric checklist response and their own reasons, and governs the bounded AI actions authorized by legitimate human or institutional <strong>Authority</strong>. It is one integrated governance architecture under development.</p>
+        <p class="subtitle">Athena connects numeric Domain-Specific Checklists, each participant's separately preserved judgment and natural-language reasons, bounded AI Permission, human deliberation, and runtime governance within one integrated architecture under development.</p>
+        <div class="focus-tags" aria-label="Research focus">
+          <span>Numeric checklist values</span>
+          <span>Individual reasons and disagreements</span>
+          <span>Bounded AI participation</span>
+        </div>
 
         <div class="statement">
           <strong>Capability is not Permission.</strong>
@@ -481,17 +579,42 @@
 
       <div class="grid-3">
         <div class="card">
+          <h3>Individual Judgments and Reasons</h3>
+          <p>Approved Domain-Specific Checklists connect 0–10 responses and N/A or UNKNOWN states with each contributor's own reasons. Differences between participants are preserved for review without averaging them into a representative response.</p>
+        </div>
+        <div class="card">
           <h3>Authority → Permission</h3>
-          <p>Substantive Authority originates from legitimate human or institutional governance. AI Permission is bounded, case-specific, and cannot exceed the Authority Boundary.</p>
+          <p>Legitimate human or institutional Authority bounds case-specific AI Permission. The approved checklist and threshold evaluation determine the applicable decision path within that existing boundary.</p>
         </div>
         <div class="card">
-          <h3>Path A / Path B / Path C</h3>
-          <p>Path A preserves bounded automation, Path B seeks targeted clarification, and Path C applies the required Runtime Enforcement conditions followed by Authority Return when the AI must not continue as the substantive decision authority.</p>
+          <h3>Decision Paths and Runtime Enforcement</h3>
+          <p>Path A permits bounded continuation, Path B supports targeted clarification and same-checklist re-evaluation, and Path C applies Runtime Enforcement and Authority Return. Every Path contributes to the Governance Record.</p>
         </div>
-        <div class="card">
-          <h3>Runtime Enforcement</h3>
-          <p>Runtime Enforcement applies the output, execution, restriction, hold, expiration, or Authority Return conditions required by the selected Path. It does not select the Path, reinterpret Threshold Judgment, create Permission, or expand Permission.</p>
-        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="section-kicker">Author-approved research</div>
+      <h2>Position Paper and Public Record</h2>
+      <p class="section-intro">The current public research reference is Position Paper v0.5, dated December 10, 2026. Athena Governance Architecture v0.3 identifies the architecture line; the paper version and architecture version are recorded separately.</p>
+
+      <div class="publication-grid">
+        <article class="publication-card publication-primary">
+          <div class="publication-label">Current Position Paper · v0.5</div>
+          <h3>Athena Governance Architecture: Numeric Checklists, Individual Judgment, and Bounded AI Participation</h3>
+          <p>Author-Approved External Edition · SungSoo In · December 10, 2026</p>
+          <a class="inline-link" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/Athena_Position_Paper_v0.5.pdf">Read the current paper</a>
+        </article>
+        <article class="publication-card">
+          <div class="publication-label">Research provenance and rights</div>
+          <h3>Publication, Attribution and Licensing</h3>
+          <p>Review dated publication history, prior edition records, file integrity identifiers, and the copyright terms applicable to each public edition.</p>
+          <div class="resource-links">
+            <a class="inline-link" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/PUBLICATION_RECORD.md">Publication record</a>
+            <a class="inline-link" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">Copyright terms</a>
+            <a class="inline-link" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/IP_NOTICE.md">IP and licensing inquiries</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -499,7 +622,8 @@
       <h2>Integrated Governance Architecture</h2>
       <p class="section-intro">Athena is one integrated Governance Architecture. The public flow below presents the current architecture at a high level without disclosing controlled checklist content, threshold configurations, detailed Governance Record schemas, or implementation-specific controls.</p>
 
-      <div class="single-flow" aria-label="Athena runtime governance flow">
+      <p class="flow-hint">Explore the full flow by scrolling horizontally. Keyboard users can focus the diagram and scroll.</p>
+      <div class="single-flow" role="region" tabindex="0" aria-label="Athena runtime governance flow, horizontally scrollable">
         <div class="flow-node">Authority Boundary</div>
         <div class="flow-arrow">→</div>
         <div class="flow-node">Authority</div>
@@ -545,7 +669,8 @@
       <h2>Path C, Structured Human Deliberation, and Controlled Re-entry</h2>
       <p class="section-intro">Path C does not ask a human to endorse an AI conclusion after the fact. Runtime Enforcement applies the required Path C conditions; Authority Return ends the AI's substantive decision authority under the current conditions and returns the unresolved matter to legitimate human or institutional governance.</p>
 
-      <div class="single-flow" aria-label="Athena Path C continuation flow">
+      <p class="flow-hint">This continuation flow scrolls horizontally on smaller screens.</p>
+      <div class="single-flow" role="region" tabindex="0" aria-label="Athena Path C continuation flow, horizontally scrollable">
         <div class="flow-node accent">Path C</div>
         <div class="flow-arrow">→</div>
         <div class="flow-node">Runtime Enforcement</div>
@@ -616,7 +741,9 @@
     </section>
 
     <section id="contact">
-      <h2>Researcher</h2>
+      <div class="section-kicker">Connect</div>
+      <h2>Research and Collaboration</h2>
+      <p class="section-intro">For research discussion, external critique, technical evaluation, or separately negotiated collaboration and licensing inquiries, contact the project founder. Access to non-public implementation materials is handled through separate authorization.</p>
       <div class="researcher">
         <div>
           <p><strong>SungSoo In</strong></p>
@@ -634,7 +761,7 @@
     </section>
 
     <footer>
-      <p>© 2026 SungSoo In. All Rights Reserved.</p>
+      <p>© 2026 SungSoo In. Publication-specific rights and earlier valid permissions are recorded in the linked copyright notice.</p>
       <p>Public portfolio for independent AI governance research, authorship, and professional engagement.</p>
       <p><a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">Copyright and licensing</a> · <a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/IP_NOTICE.md">Intellectual property and B2B inquiries</a></p>
     </footer>

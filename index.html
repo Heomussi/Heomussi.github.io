@@ -601,6 +601,46 @@ footer{margin-top:75px;line-height:1.85}
 @media(max-width:600px){.page{padding-top:35px}.hero-project{padding:28px 23px;margin-top:29px}.hero-project h2{font-size:clamp(2.85rem,12vw,4.4rem)}.hero-art{min-height:234px;max-width:290px}.orbit.outer{width:230px}.orbit.middle{width:179px}.orbit.inner{width:130px}.visual-core span{font-size:5rem}.chapter-nav{gap:3px 15px;margin-bottom:42px}.chapter-nav a{font-size:.67rem}section{margin-top:25px;border-radius:17px}.card{padding:21px}.publication-card{min-height:0;padding:22px}.nav-links{gap:10px 18px}}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none}.card,.engagement,.publication-card,.button{transition:none}}
 
+
+/* Athena four-second logo sequence: 0-1.78 pillar; 1.79-2.35 book; 2.36-2.90 orbits; 2.92-3.17 lights; 3.20-4.00 acronym */
+.hero-motion{--motion-ink:#dfc38e;--motion-ink-soft:#a7cdd2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;isolation:isolate;background:radial-gradient(circle at 50% 42%,rgba(223,195,142,.065),transparent 69%);padding:8px 0}
+.hero-motion .motion-figure{width:100%;max-width:470px;aspect-ratio:600/470}
+.hero-motion .motion-svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-motion .pillar-path{stroke:var(--motion-ink);stroke-width:5;fill:none;vector-effect:non-scaling-stroke}
+.hero-motion .book{stroke:var(--motion-ink-soft);stroke-width:4;vector-effect:non-scaling-stroke;transform-box:view-box}
+.hero-motion .book-left{transform-origin:245px 360px}.hero-motion .book-right{transform-origin:355px 360px}
+.hero-motion .orbit-trace{stroke:rgba(221,195,143,.52);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.hero-motion .orbit-trace.second{stroke:rgba(153,201,209,.42);stroke-width:1.4}
+.hero-motion .orb-point{opacity:0;fill:#f5dca7;pointer-events:none}
+.hero-motion .orb-point.p2{fill:#a5ebf3}.hero-motion .orb-point.p3{fill:#fff0ca}
+.hero-motion:not(.is-playing) .draw{stroke-dashoffset:0}
+.hero-motion.is-playing .draw{stroke-dasharray:var(--ink-length);stroke-dashoffset:var(--ink-length);animation:athena-draw var(--t) ease-in-out var(--d) forwards}
+.hero-motion.is-playing .book-left{transform:scaleX(.05);opacity:0;animation:athena-open-left .56s cubic-bezier(.16,.72,.18,1) 1.79s forwards}
+.hero-motion.is-playing .book-right{transform:scaleX(.05);opacity:0;animation:athena-open-right .56s cubic-bezier(.16,.72,.18,1) 1.79s forwards}
+.hero-motion.is-playing .orb-point.p1{animation:athena-light .17s ease-out 2.92s forwards}
+.hero-motion.is-playing .orb-point.p2{animation:athena-light .17s ease-out 2.96s forwards}
+.hero-motion.is-playing .orb-point.p3{animation:athena-light .17s ease-out 3.00s forwards}
+@keyframes athena-draw{from{stroke-dashoffset:var(--ink-length)}to{stroke-dashoffset:0}}
+@keyframes athena-open-left{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes athena-open-right{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes athena-light{from{opacity:0}to{opacity:1}}
+.hero-motion .athena-expansion{width:min(100%,345px);display:grid;gap:1px;padding:2px 7px 0}
+.hero-motion.is-playing .athena-expansion{opacity:0;animation:athena-text-ready .10s ease 3.12s forwards}
+@keyframes athena-text-ready{to{opacity:1}}
+.hero-motion .expansion-heading{font-family:system-ui,sans-serif;color:rgba(223,195,142,.6);font-size:.64rem;letter-spacing:.29em;text-align:center;margin:0 0 7px}
+.hero-motion .acronym-row{display:grid;grid-template-columns:33px minmax(0,1fr);align-items:center;min-height:26px;gap:8px;border-bottom:1px solid rgba(219,197,157,.095);font-family:system-ui,sans-serif}
+.hero-motion .acronym-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.2;font-weight:650;color:var(--motion-ink);opacity:1;transform:none}
+.hero-motion .acronym-rest{font-size:.82rem;letter-spacing:.025em;color:rgba(234,237,237,.93);opacity:1;transform:none;clip-path:inset(0 0 0 0);overflow-wrap:anywhere}
+.hero-motion.is-playing .acronym-letter{opacity:0;transform:translateX(-8px);animation:athena-letter .18s ease-out calc(3.17s + var(--i)*.12s) forwards}
+.hero-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-17px);clip-path:inset(0 100% 0 0);animation:athena-reveal .20s cubic-bezier(.22,.8,.24,1) calc(3.20s + var(--i)*.12s) forwards}
+@keyframes athena-letter{to{opacity:1;transform:translateX(0)}}
+@keyframes athena-reveal{to{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}}
+.hero-motion .motion-replay{align-self:center;margin:15px 0 0;padding:6px 11px;border:1px solid rgba(221,195,143,.23);border-radius:8px;background:transparent;color:rgba(223,195,142,.8);font:600 .67rem system-ui,sans-serif;cursor:pointer}
+.hero-motion .motion-replay:hover{background:rgba(221,195,143,.08)}
+.hero-motion .motion-replay:focus-visible{outline:2px solid var(--motion-ink);outline-offset:3px}
+@media(max-width:850px){.hero-motion .motion-figure{max-width:390px}}
+@media(max-width:600px){.hero-motion .motion-figure{max-width:330px}.hero-motion .acronym-row{min-height:27px}.hero-motion .athena-expansion{max-width:312px}}
+@media(prefers-reduced-motion:reduce){.hero-motion .draw{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}.hero-motion .book{animation:none!important;opacity:1!important;transform:none!important}.hero-motion .orbital-points{display:none!important}.hero-motion .acronym-letter,.hero-motion .acronym-rest,.hero-motion .athena-expansion{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
   </style>
 </head>
 
@@ -649,12 +689,32 @@ footer{margin-top:75px;line-height:1.85}
           <a class="button secondary" href="https://www.linkedin.com/in/heoradish/">LinkedIn</a>
         </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit outer"></div><div class="orbit middle"></div><div class="orbit inner"></div>
-          <div class="visual-core"><span>A</span><small>ATHENA</small></div>
-          <div class="visual-note top">INDEPENDENT RESEARCH · 2026</div>
-          <div class="visual-note bottom">JUDGMENT / GOVERNANCE / OVERSIGHT</div>
-        </div>
+        <div class="hero-motion" id="athena-motion">
+ <div class="motion-figure">
+ <svg class="motion-svg" viewBox="0 0 600 470" role="img" aria-label="Athena emblem: column, open book and two orbital rings" xmlns="http://www.w3.org/2000/svg">
+ <defs><filter id="athena-orb-glow" x="-350%" y="-350%" width="800%" height="800%"><feGaussianBlur stdDeviation="4" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g class="orbit-traces" fill="none" stroke-linecap="round">
+ <path class="orbit-trace draw" style="--d:2.36s;--t:.46s" d="M300 6 A290 226 0 1 1 300 458 A290 226 0 1 1 300 6"/>
+ <path class="orbit-trace second draw" style="--d:2.43s;--t:.47s" d="M300 18 A276 214 0 1 1 300 446 A276 214 0 1 1 300 18"/></g>
+ <g class="book book-left" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M240 219 C203 188 159 173 112 184 L87 357 Q166 337 240 376"/><path d="M241 236 C205 206 162 195 130 204 L108 339 Q180 328 241 359"/><path d="M242 251 C204 225 172 217 145 224 L128 322 Q193 318 242 345"/></g>
+ <g class="book book-right" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M360 219 C397 188 441 173 488 184 L513 357 Q434 337 360 376"/><path d="M359 236 C395 206 438 195 470 204 L492 339 Q420 328 359 359"/><path d="M358 251 C396 225 428 217 455 224 L472 322 Q407 318 358 345"/></g>
+ <g class="pillar" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="pillar-path draw" style="--d:0s;--t:0.31s" d="M220 430 H380"/><path class="pillar-path draw" style="--d:0.13s;--t:0.28s" d="M235 410 H365"/><path class="pillar-path draw" style="--d:0.23s;--t:0.24s" d="M254 392 H346"/><path class="pillar-path draw" style="--d:0.37s;--t:0.59s" d="M268 382 V156"/><path class="pillar-path draw" style="--d:0.41s;--t:0.59s" d="M281 382 V154"/><path class="pillar-path draw" style="--d:0.45s;--t:0.59s" d="M294 382 V154"/><path class="pillar-path draw" style="--d:0.49s;--t:0.59s" d="M307 382 V154"/><path class="pillar-path draw" style="--d:0.53s;--t:0.59s" d="M320 382 V154"/><path class="pillar-path draw" style="--d:0.57s;--t:0.59s" d="M333 382 V156"/><path class="pillar-path draw" style="--d:1.16s;--t:0.19s" d="M244 112 H356"/><path class="pillar-path draw" style="--d:1.21s;--t:0.18s" d="M255 127 H345"/><path class="pillar-path draw" style="--d:1.26s;--t:0.18s" d="M264 142 H336"/><path class="pillar-path draw" style="--d:1.44s;--t:0.34s" d="M269 155 C263 148 252 148 248 154 C237 167 244 184 258 183 C268 182 272 171 268 166 C264 159 252 163 253 169"/><path class="pillar-path draw" style="--d:1.44s;--t:0.34s" d="M331 155 C337 148 348 148 352 154 C363 167 356 184 342 183 C332 182 328 171 332 166 C336 159 348 163 347 169"/></g>
+ <g class="orbital-points" aria-hidden="true">
+ <circle class="orb-point p1" r="4.3" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="8s" begin="2.93s" repeatCount="indefinite" path="M300 6 A290 226 0 1 1 300 458 A290 226 0 1 1 300 6"/></circle>
+ <circle class="orb-point p2" r="3.8" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="11s" begin="2.98s" repeatCount="indefinite" path="M300 18 A276 214 0 1 1 300 446 A276 214 0 1 1 300 18"/></circle>
+ <circle class="orb-point p3" r="3.3" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="15s" begin="3.03s" repeatCount="indefinite" path="M300 6 A290 226 0 1 1 300 458 A290 226 0 1 1 300 6"/></circle></g></svg>
+ </div>
+ <div class="athena-expansion" role="group" aria-label="ATHENA: AI acts with Trust, Human Authority, and Evidence, taking Necessary Action">
+ <div class="expansion-heading">A · T · H · E · N · A</div>
+ <div class="acronym-row" style="--i:0"><span class="acronym-letter">A</span><span class="acronym-rest">AI acts with</span></div>
+ <div class="acronym-row" style="--i:1"><span class="acronym-letter">T</span><span class="acronym-rest">Trust</span></div>
+ <div class="acronym-row" style="--i:2"><span class="acronym-letter">H</span><span class="acronym-rest">Human Authority</span></div>
+ <div class="acronym-row" style="--i:3"><span class="acronym-letter">E</span><span class="acronym-rest">Evidence</span></div>
+ <div class="acronym-row" style="--i:4"><span class="acronym-letter">N</span><span class="acronym-rest">Necessary</span></div>
+ <div class="acronym-row" style="--i:5"><span class="acronym-letter">A</span><span class="acronym-rest">Action</span></div>
+ </div>
+ <button type="button" class="motion-replay" id="motion-replay" aria-label="Replay four-second Athena introduction">↺ Replay intro</button>
+ </div>
       </div>
     </header>
     <nav class="chapter-nav" aria-label="Portfolio sections">
@@ -864,5 +924,23 @@ footer{margin-top:75px;line-height:1.85}
       <p><a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">Copyright and licensing</a> · <a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/IP_NOTICE.md">Intellectual property and B2B inquiries</a></p>
     </footer>
   </main>
+<script>
+(function(){
+const stage=document.getElementById('athena-motion');
+const replay=document.getElementById('motion-replay');
+if(!stage||!replay)return;
+const svg=stage.querySelector('svg');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+for(const path of svg.querySelectorAll('.draw'))path.style.setProperty('--ink-length',path.getTotalLength().toFixed(2)+'px');
+function restart(){
+stage.classList.remove('is-playing');
+if(svg&&typeof svg.setCurrentTime==='function')svg.setCurrentTime(0);
+void stage.offsetWidth;
+if(!reduce.matches)stage.classList.add('is-playing');
+}
+restart();replay.addEventListener('click',restart);
+reduce.addEventListener?.('change',restart);
+})();
+</script>
 </body>
 </html>

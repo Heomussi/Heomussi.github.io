@@ -631,8 +631,8 @@ footer{margin-top:75px;line-height:1.85}
 .hero-motion .acronym-row{display:grid;grid-template-columns:33px minmax(0,1fr);align-items:center;min-height:26px;gap:8px;border-bottom:1px solid rgba(219,197,157,.095);font-family:system-ui,sans-serif}
 .hero-motion .acronym-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.2;font-weight:650;color:var(--motion-ink);opacity:1;transform:none}
 .hero-motion .acronym-rest{font-size:.82rem;letter-spacing:.025em;color:rgba(234,237,237,.93);opacity:1;transform:none;clip-path:inset(0 0 0 0);overflow-wrap:anywhere}
-.hero-motion.is-playing .acronym-letter{opacity:0;transform:translateX(-8px);animation:athena-letter .18s ease-out calc(3.17s + var(--i)*.12s) forwards}
-.hero-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-17px);clip-path:inset(0 100% 0 0);animation:athena-reveal .20s cubic-bezier(.22,.8,.24,1) calc(3.18s + var(--i)*.12s) forwards}
+.hero-motion.is-playing .acronym-letter{opacity:0;transform:translateX(-8px);animation:athena-letter .18s ease-out var(--letter-delay) forwards}
+.hero-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-17px);clip-path:inset(0 100% 0 0);animation:athena-reveal .20s cubic-bezier(.22,.8,.24,1) var(--text-delay) forwards}
 @keyframes athena-letter{to{opacity:1;transform:translateX(0)}}
 @keyframes athena-reveal{to{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}}
 .hero-motion .motion-replay{align-self:center;margin:15px 0 0;padding:6px 11px;border:1px solid rgba(221,195,143,.23);border-radius:8px;background:transparent;color:rgba(223,195,142,.8);font:600 .67rem system-ui,sans-serif;cursor:pointer}
@@ -640,7 +640,7 @@ footer{margin-top:75px;line-height:1.85}
 .hero-motion .motion-replay:focus-visible{outline:2px solid var(--motion-ink);outline-offset:3px}
 @media(max-width:850px){.hero-motion .motion-figure{max-width:390px}}
 @media(max-width:600px){.hero-motion .motion-figure{max-width:330px}.hero-motion .acronym-row{min-height:27px}.hero-motion .athena-expansion{max-width:312px}}
-@media(prefers-reduced-motion:reduce){.hero-motion .draw{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}.hero-motion .book{animation:none!important;opacity:1!important;transform:none!important}.hero-motion .orbital-points{display:none!important}.hero-motion .acronym-letter,.hero-motion .acronym-rest,.hero-motion .athena-expansion{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-motion:not(.motion-user-started) .draw{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}.hero-motion:not(.motion-user-started) .book{animation:none!important;opacity:1!important;transform:none!important}.hero-motion:not(.motion-user-started) .orbital-points{display:none!important}.hero-motion:not(.motion-user-started) .acronym-letter,.hero-motion:not(.motion-user-started) .acronym-rest,.hero-motion:not(.motion-user-started) .athena-expansion{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
   </style>
 </head>
 
@@ -706,12 +706,12 @@ footer{margin-top:75px;line-height:1.85}
  </div>
  <div class="athena-expansion" role="group" aria-label="ATHENA: AI acts with Trust, Human Authority, and Evidence, taking Necessary Action">
  <div class="expansion-heading">A · T · H · E · N · A</div>
- <div class="acronym-row" style="--i:0"><span class="acronym-letter">A</span><span class="acronym-rest">AI acts with</span></div>
- <div class="acronym-row" style="--i:1"><span class="acronym-letter">T</span><span class="acronym-rest">Trust</span></div>
- <div class="acronym-row" style="--i:2"><span class="acronym-letter">H</span><span class="acronym-rest">Human Authority</span></div>
- <div class="acronym-row" style="--i:3"><span class="acronym-letter">E</span><span class="acronym-rest">Evidence</span></div>
- <div class="acronym-row" style="--i:4"><span class="acronym-letter">N</span><span class="acronym-rest">Necessary</span></div>
- <div class="acronym-row" style="--i:5"><span class="acronym-letter">A</span><span class="acronym-rest">Action</span></div>
+ <div class="acronym-row" style="--letter-delay:3.17s;--text-delay:3.18s"><span class="acronym-letter">A</span><span class="acronym-rest">AI acts with</span></div>
+ <div class="acronym-row" style="--letter-delay:3.29s;--text-delay:3.30s"><span class="acronym-letter">T</span><span class="acronym-rest">Trust</span></div>
+ <div class="acronym-row" style="--letter-delay:3.41s;--text-delay:3.42s"><span class="acronym-letter">H</span><span class="acronym-rest">Human Authority</span></div>
+ <div class="acronym-row" style="--letter-delay:3.53s;--text-delay:3.54s"><span class="acronym-letter">E</span><span class="acronym-rest">Evidence</span></div>
+ <div class="acronym-row" style="--letter-delay:3.65s;--text-delay:3.66s"><span class="acronym-letter">N</span><span class="acronym-rest">Necessary</span></div>
+ <div class="acronym-row" style="--letter-delay:3.77s;--text-delay:3.78s"><span class="acronym-letter">A</span><span class="acronym-rest">Action</span></div>
  </div>
  <button type="button" class="motion-replay" id="motion-replay" aria-label="Replay four-second Athena introduction">↺ Replay intro</button>
  </div>
@@ -932,14 +932,18 @@ if(!stage||!replay)return;
 const svg=stage.querySelector('svg');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 for(const path of svg.querySelectorAll('.draw'))path.style.setProperty('--ink-length',path.getTotalLength().toFixed(2)+'px');
-function restart(){
+function restart(userStarted=false){
 stage.classList.remove('is-playing');
+if(userStarted)stage.classList.add('motion-user-started');
+else if(reduce.matches)stage.classList.remove('motion-user-started');
 if(svg&&typeof svg.setCurrentTime==='function')svg.setCurrentTime(0);
 void stage.offsetWidth;
-if(!reduce.matches)stage.classList.add('is-playing');
+if(!reduce.matches||stage.classList.contains('motion-user-started'))stage.classList.add('is-playing');
+replay.textContent=reduce.matches&&!stage.classList.contains('motion-user-started')?'▶ Play animation':'↺ Replay intro';
 }
-restart();replay.addEventListener('click',restart);
-reduce.addEventListener?.('change',restart);
+restart();
+replay.addEventListener('click',()=>restart(true));
+if(typeof reduce.addEventListener==='function')reduce.addEventListener('change',()=>restart(false));
 })();
 </script>
 </body>

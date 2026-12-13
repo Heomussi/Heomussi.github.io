@@ -573,7 +573,7 @@ h1{font:500 clamp(3.2rem,7vw,6rem)/1.06 var(--font-editorial);letter-spacing:-.0
 .visual-note{position:absolute;font-size:.59rem;font-weight:670;letter-spacing:.13em;color:rgba(222,193,139,.82);text-align:center}
 .visual-note.top{top:6%}.visual-note.bottom{bottom:6%}
 @keyframes pulse{0%{opacity:.57;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.2)}}
-.chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:0;margin:12px 0 57px;background:none;border:0;position:relative;top:auto}
+.chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:0;margin:12px 0 57px;background:none;border:0;position:relative;top:auto;z-index:auto;-webkit-backdrop-filter:none;backdrop-filter:none}
 .chapter-nav a{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(222,193,139,.23);padding:14px 2px;color:#d3d9dc;text-decoration:none;font-size:.75rem;letter-spacing:.02em;font-weight:650}
 .chapter-nav a span{color:var(--accent);font:500 1.16rem var(--font-editorial)}
 .chapter-nav a:hover{color:var(--accent);border-color:var(--accent)}

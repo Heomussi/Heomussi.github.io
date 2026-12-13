@@ -523,6 +523,84 @@
         text-align: center;
       }
     }
+
+/* Athena original visual system: restrained cinematic editorial design */
+:root {--bg:#090e15;--surface:#121a24;--surface-soft:#101823;--text:#f5f1e9;--muted:#b2bac5;--line:rgba(208,222,225,.16);--accent:#dec18b;--accent-soft:rgba(222,193,139,.09);--cool:#83babe;--max:1200px;--font-editorial:"Iowan Old Style",Baskerville,"Palatino Linotype",Georgia,serif;--font-interface:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{font-family:var(--font-interface);background:radial-gradient(ellipse at 85% 5%,rgba(215,172,97,.12),transparent 39%),radial-gradient(ellipse at 8% 26%,rgba(70,122,137,.11),transparent 35%),var(--bg);color:var(--text);line-height:1.75}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.26;background-image:linear-gradient(rgba(230,230,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(230,230,219,.07) 1px,transparent 1px);background-size:82px 82px;mask-image:linear-gradient(#000,transparent 85%)}
+nav:not(.chapter-nav){background:rgba(9,14,21,.88);border-bottom:1px solid rgba(222,193,139,.18);padding:16px 0}
+.brand{font:500 1.18rem var(--font-editorial);letter-spacing:.02em}
+.brand:before{content:"✦";color:var(--accent);font:normal .86rem var(--font-interface);margin-right:10px}
+.nav-links{gap:clamp(12px,2.4vw,28px)}
+.nav-links a{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+.nav-links a:hover{color:var(--accent)}
+.page{position:relative;z-index:1;padding-top:62px}
+header{text-align:left;padding:0 0 24px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.72rem;letter-spacing:.18em}
+.eyebrow-stroke{display:block;width:32px;height:1px;background:var(--accent)}
+h1{font:500 clamp(3.2rem,7vw,6rem)/1.06 var(--font-editorial);letter-spacing:-.05em}
+.role{font-size:clamp(1rem,2vw,1.25rem)}
+.founder{font-size:.95rem}
+.hero-project{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(265px,.7fr);align-items:center;gap:18px;margin:46px 0 0;max-width:none;min-height:575px;padding:clamp(26px,5vw,66px);overflow:hidden;border:1px solid rgba(222,193,139,.27);border-radius:24px;background:radial-gradient(ellipse at 87% 40%,rgba(223,174,105,.16),transparent 48%),linear-gradient(125deg,#1b2632,#0e1520 75%);box-shadow:0 30px 100px rgba(0,0,0,.25)}
+.hero-project:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:repeating-linear-gradient(145deg,transparent 0,transparent 84px,rgba(222,193,139,.35) 85px,transparent 86px)}
+.hero-copy{min-width:0;position:relative;z-index:2}
+.project-label{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.7rem;font-weight:750;letter-spacing:.12em;line-height:1.6;margin-bottom:25px}
+.signal-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 13px rgba(222,193,139,.65)}
+.hero-project h2{font:500 clamp(3rem,5.2vw,5.15rem)/1.04 var(--font-editorial);letter-spacing:-.057em;max-width:680px;text-wrap:balance}
+.hero-project h2:after{content:"";display:block;width:86px;height:2px;margin:28px 0 4px;background:linear-gradient(90deg,var(--accent),transparent)}
+.subtitle{font-size:1rem;line-height:1.75;color:#c2c8ce;max-width:640px}
+.subtitle strong{color:var(--text);font-weight:660}
+.focus-tags{margin-top:24px;gap:8px}
+.focus-tags span{color:#d8dcde;font-size:.74rem;background:rgba(222,193,139,.044);border-color:rgba(222,193,139,.23)}
+.statement{margin-top:25px;padding:15px 17px;font-size:.87rem;line-height:1.7;border-left:2px solid var(--cool);background:rgba(131,186,190,.07);border-radius:0 9px 9px 0;color:#cbd1d4}
+.statement strong{color:var(--text)}
+.button-row{gap:10px;margin-top:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;border-radius:8px;font-size:.8rem;font-weight:700;letter-spacing:.015em;transition:transform .2s ease,background .2s ease}
+.button:not(.secondary){color:#171b21;background:var(--accent)}
+.button:not(.secondary):hover{background:#f0d5a3;transform:translateY(-2px)}
+.button.secondary{background:rgba(255,255,255,.02);border-color:rgba(220,225,229,.23)}
+.button.secondary:hover{transform:translateY(-2px)}
+.hero-art{position:relative;width:100%;min-height:430px;display:grid;place-items:center;background:radial-gradient(circle,rgba(222,193,139,.13),transparent 62%);overflow:hidden}
+.orbit{position:absolute;aspect-ratio:1;border:1px solid rgba(222,193,139,.36);border-radius:50%;box-shadow:inset 0 0 35px rgba(222,193,139,.03);animation:pulse 17s ease-in-out infinite alternate}
+.orbit.outer{width:min(96%,390px);transform:rotate(-22deg) scaleY(.82)}
+.orbit.middle{width:min(77%,310px);border-color:rgba(131,186,190,.46);animation-delay:-7s;transform:rotate(24deg) scaleX(.82)}
+.orbit.inner{width:min(57%,230px);border-color:rgba(241,218,176,.3);animation-delay:-11s}
+.orbit:after{content:"";position:absolute;top:13%;left:13%;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px rgba(222,193,139,.65)}
+.orbit.middle:after{background:var(--cool)}
+.visual-core{position:relative;display:grid;justify-items:center;color:var(--text);text-shadow:0 0 35px rgba(222,193,139,.22)}
+.visual-core span{font:400 clamp(6rem,10vw,9rem)/.95 var(--font-editorial);letter-spacing:-.09em}
+.visual-core small{font-size:.68rem;letter-spacing:.4em;padding-left:.4em;color:var(--accent);font-weight:750}
+.visual-note{position:absolute;font-size:.59rem;font-weight:670;letter-spacing:.13em;color:rgba(222,193,139,.82);text-align:center}
+.visual-note.top{top:6%}.visual-note.bottom{bottom:6%}
+@keyframes pulse{0%{opacity:.57;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.2)}}
+.chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:0;margin:12px 0 57px;background:none;border:0;position:relative;top:auto}
+.chapter-nav a{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(222,193,139,.23);padding:14px 2px;color:#d3d9dc;text-decoration:none;font-size:.75rem;letter-spacing:.02em;font-weight:650}
+.chapter-nav a span{color:var(--accent);font:500 1.16rem var(--font-editorial)}
+.chapter-nav a:hover{color:var(--accent);border-color:var(--accent)}
+section{margin-top:35px;padding:clamp(30px,5.2vw,66px);border:1px solid rgba(209,221,225,.13);border-radius:24px;background:linear-gradient(145deg,rgba(23,32,43,.97),rgba(15,22,32,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.024)}
+section h2{font:500 clamp(2.05rem,4vw,3.2rem)/1.2 var(--font-editorial);letter-spacing:-.037em;text-wrap:balance;margin-bottom:24px;max-width:890px}
+section h3{font-size:1rem;font-weight:690;letter-spacing:-.006em}
+section p{line-height:1.82}
+.section-kicker,.publication-label{font-size:.68rem;font-weight:750;letter-spacing:.17em;margin-bottom:12px}
+.version-line{border:1px solid rgba(222,193,139,.27);background:transparent;padding:7px 12px;font-size:.76rem}
+.card,.engagement,.publication-card{border:1px solid rgba(218,227,230,.13);border-radius:16px;background:rgba(255,255,255,.022);transition:border-color .2s ease,transform .2s ease}
+.card:hover,.engagement:hover,.publication-card:hover{border-color:rgba(222,193,139,.3);transform:translateY(-2px)}
+.card{padding:25px}.card h3{color:var(--accent);font-size:.98rem;margin-bottom:12px}
+#publications{background:radial-gradient(circle at 85% 0%,rgba(222,193,139,.09),transparent 41%),linear-gradient(135deg,#20232f,#101923);border-color:rgba(222,193,139,.23)}
+.publication-primary{background:linear-gradient(155deg,rgba(222,193,139,.105),rgba(222,193,139,.02))}
+.publication-card{padding:30px;min-height:275px}.publication-card h3{font:500 1.47rem/1.36 var(--font-editorial)}
+.inline-link,.researcher .links a{color:#eacf99;font-weight:660}
+.single-flow{gap:12px;padding:9px 2px 20px;scrollbar-color:rgba(222,193,139,.5) transparent}
+.flow-node{min-width:181px;border-radius:11px;border-color:rgba(223,225,227,.19);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));font-size:.84rem}
+.flow-node.accent{border-color:rgba(222,193,139,.6)}
+.record-note,.boundary-note{border-left:2px solid var(--cool);border-radius:0 9px 9px 0}
+#contact{background:linear-gradient(140deg,#222e38,#111a25);border-color:rgba(222,193,139,.23)}
+footer{margin-top:75px;line-height:1.85}
+@media(max-width:1050px){.hero-project{grid-template-columns:minmax(0,1fr) minmax(215px,.55fr);padding:40px}.hero-project h2{font-size:clamp(3rem,5vw,4.5rem)}}
+@media(max-width:850px){.hero-project{grid-template-columns:1fr;gap:12px}.hero-art{min-height:300px;max-width:440px;margin:0 auto}.chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.page{padding-top:35px}.hero-project{padding:28px 23px;margin-top:29px}.hero-project h2{font-size:clamp(2.85rem,12vw,4.4rem)}.hero-art{min-height:234px;max-width:290px}.orbit.outer{width:230px}.orbit.middle{width:179px}.orbit.inner{width:130px}.visual-core span{font-size:5rem}.chapter-nav{gap:3px 15px;margin-bottom:42px}.chapter-nav a{font-size:.67rem}section{margin-top:25px;border-radius:17px}.card{padding:21px}.publication-card{min-height:0;padding:22px}.nav-links{gap:10px 18px}}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none}.card,.engagement,.publication-card,.button{transition:none}}
+
   </style>
 </head>
 
@@ -542,13 +620,14 @@
 
   <main id="top" class="page">
     <header>
-      <div class="eyebrow">Independent AI Governance Research</div>
+      <div class="eyebrow"><span class="eyebrow-stroke" aria-hidden="true"></span> Independent AI Governance Research</div>
       <h1>SungSoo In</h1>
       <div class="role">AI Governance Architect · Independent Researcher</div>
       <div class="founder">Founder, Athena Governance Architecture</div>
 
       <div id="athena" class="hero-project">
-        <div class="project-label">Featured Project · Architecture v0.3 · Position Paper v0.5</div>
+        <div class="hero-copy">
+        <div class="project-label"><span class="signal-dot" aria-hidden="true"></span> Independent Research · Architecture v0.3 · Position Paper v0.5</div>
         <h2>Athena Governance Architecture</h2>
         <p class="subtitle"><strong>Numeric Checklists, Individual Judgment, and Bounded AI Participation.</strong></p>
         <p class="subtitle">Athena connects numeric Domain-Specific Checklists, each participant's separately preserved judgment and natural-language reasons, bounded AI Permission, human deliberation, and runtime governance within one integrated architecture under development.</p>
@@ -569,10 +648,24 @@
           <a class="button secondary" href="#contact">Research &amp; Collaboration</a>
           <a class="button secondary" href="https://www.linkedin.com/in/heoradish/">LinkedIn</a>
         </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit outer"></div><div class="orbit middle"></div><div class="orbit inner"></div>
+          <div class="visual-core"><span>A</span><small>ATHENA</small></div>
+          <div class="visual-note top">INDEPENDENT RESEARCH · 2026</div>
+          <div class="visual-note bottom">JUDGMENT / GOVERNANCE / OVERSIGHT</div>
+        </div>
       </div>
     </header>
+    <nav class="chapter-nav" aria-label="Portfolio sections">
+      <a href="#publications"><span>01</span> Research paper</a>
+      <a href="#architecture"><span>02</span> Architecture</a>
+      <a href="#engagement"><span>03</span> Engagement</a>
+      <a href="#contact"><span>04</span> Contact</a>
+    </nav>
 
     <section>
+      <div class="section-kicker">The research question</div>
       <h2>What Athena Addresses</h2>
       <p class="section-intro">Athena uses approved Domain-Specific Checklists to preserve each contributor's 0 to 10 responses, N/A or UNKNOWN states, natural-language reasons, and disagreements. It then applies the established Authority, bounded Permission, question-level Threshold Judgment, decision paths, and Runtime Enforcement to consequential AI actions.</p>
       <span class="version-line">Current architecture line: Athena Governance Architecture v0.3</span>
@@ -619,6 +712,7 @@
     </section>
 
     <section id="architecture">
+      <div class="section-kicker">Integrated governance</div>
       <h2>Integrated Governance Architecture</h2>
       <p class="section-intro">Athena is one integrated Governance Architecture. The public flow below presents the current architecture at a high level without disclosing controlled checklist content, threshold configurations, detailed Governance Record schemas, or implementation-specific controls.</p>
 
@@ -666,6 +760,7 @@
     </section>
 
     <section>
+      <div class="section-kicker">Human authority and oversight</div>
       <h2>Path C, Structured Human Deliberation, and Controlled Re-entry</h2>
       <p class="section-intro">Path C does not ask a human to endorse an AI conclusion after the fact. Runtime Enforcement applies the required Path C conditions; Authority Return ends the AI's substantive decision authority under the current conditions and returns the unresolved matter to legitimate human or institutional governance.</p>
 
@@ -694,6 +789,7 @@
     </section>
 
     <section>
+      <div class="section-kicker">Governed records and revisions</div>
       <h2>Governance Record, Controlled Learning, and Controlled Feedback and Revision Governance</h2>
       <div class="grid-3">
         <div class="card">
@@ -712,6 +808,7 @@
     </section>
 
     <section id="engagement">
+      <div class="section-kicker">Selected work</div>
       <h2>Research and Professional Engagement</h2>
       <p class="section-intro">Selected external activities are listed for professional context. Participation, submission, or review work does not imply endorsement, certification, adoption, or validation of Athena by the relevant organization.</p>
 
@@ -732,6 +829,7 @@
     </section>
 
     <section>
+      <div class="section-kicker">Scope and research status</div>
       <h2>Research Status and Public Scope</h2>
       <p>Athena is being developed as an integrated AI governance architecture through independent research. The current architecture line is v0.3; the current author-approved public Position Paper is v0.5 (December 10, 2026).</p>
       <p>The public research explains numeric Domain-Specific Checklists, individually preserved judgments and reasons, bounded Permission, governance decision paths, human deliberation, Runtime Enforcement, and governed records and revision. Implementation-specific operational validation remains pending.</p>

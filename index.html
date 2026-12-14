@@ -602,7 +602,7 @@ footer{margin-top:75px;line-height:1.85}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none}.card,.engagement,.publication-card,.button{transition:none}}
 
 
-/* Athena connected-motion sequence: adjacent phases overlap to prevent visual pauses: base .00-.40s; stems .30-1.86s; upper rails 1.79-2.14s; curls 2.20-3.885s; book 3.62-4.37s; orbit rings 4.17-5.29s; orbit lights from 5.00s; ATHENA text field 4.30-10.30s. Stroke/book/description ease-out and vertical initials linear preserved. */
+/* Athena connected-motion 10.30s (60fps video export). Gentle ease-out in SVG strokes, book and horizontal copy. Timings unchanged: base 0-.40s, stems .30-1.86s, top 1.79-2.14s, curls 2.20-3.885s, book 3.62-4.37s, orbits 4.17-5.29s, text 4.30-10.30s. Vertical initials remain linear. */
 .hero-motion{--motion-ink:#dfc38e;--motion-ink-soft:#a7cdd2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;isolation:isolate;background:radial-gradient(circle at 50% 42%,rgba(223,195,142,.065),transparent 69%);padding:8px 0}
 .hero-motion .motion-figure{width:100%;max-width:470px;aspect-ratio:600/470}
 .hero-motion .motion-svg{display:block;width:100%;height:100%;overflow:visible}
@@ -614,12 +614,12 @@ footer{margin-top:75px;line-height:1.85}
 .hero-motion .orb-point{opacity:0;fill:#f5dca7;pointer-events:none}
 .hero-motion .orb-point.p2{fill:#a5ebf3}.hero-motion .orb-point.p3{fill:#fff0ca}
 .hero-motion:not(.is-playing) .draw{stroke-dashoffset:0}
-.hero-motion.is-playing .draw{stroke-dasharray:var(--ink-length);stroke-dashoffset:var(--ink-length);animation:athena-draw var(--t) cubic-bezier(.22,1,.36,1) var(--d) forwards}
-.hero-motion.is-playing .book-left{transform:scaleX(.05);opacity:0;animation:athena-open-left .75s cubic-bezier(.22,1,.36,1) 3.62s forwards}
-.hero-motion.is-playing .book-right{transform:scaleX(.05);opacity:0;animation:athena-open-right .75s cubic-bezier(.22,1,.36,1) 3.62s forwards}
-.hero-motion.is-playing .orb-point.p1{animation:athena-light .28s cubic-bezier(.22,1,.36,1) 5.00s forwards}
-.hero-motion.is-playing .orb-point.p2{animation:athena-light .28s cubic-bezier(.22,1,.36,1) 5.08s forwards}
-.hero-motion.is-playing .orb-point.p3{animation:athena-light .28s cubic-bezier(.22,1,.36,1) 5.14s forwards}
+.hero-motion.is-playing .draw{stroke-dasharray:var(--ink-length);stroke-dashoffset:var(--ink-length);animation:athena-draw var(--t) cubic-bezier(.33,.55,.63,1) var(--d) forwards}
+.hero-motion.is-playing .book-left{transform:scaleX(.05);opacity:0;animation:athena-open-left .75s cubic-bezier(.33,.55,.63,1) 3.62s forwards}
+.hero-motion.is-playing .book-right{transform:scaleX(.05);opacity:0;animation:athena-open-right .75s cubic-bezier(.33,.55,.63,1) 3.62s forwards}
+.hero-motion.is-playing .orb-point.p1{animation:athena-light .28s cubic-bezier(.33,.55,.63,1) 5.00s forwards}
+.hero-motion.is-playing .orb-point.p2{animation:athena-light .28s cubic-bezier(.33,.55,.63,1) 5.08s forwards}
+.hero-motion.is-playing .orb-point.p3{animation:athena-light .28s cubic-bezier(.33,.55,.63,1) 5.14s forwards}
 @keyframes athena-draw{from{stroke-dashoffset:var(--ink-length)}to{stroke-dashoffset:0}}
 @keyframes athena-open-left{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
 @keyframes athena-open-right{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
@@ -632,7 +632,7 @@ footer{margin-top:75px;line-height:1.85}
 .hero-motion .acronym-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.2;font-weight:650;color:var(--motion-ink);opacity:1;transform:none}
 .hero-motion .acronym-rest{font-size:.82rem;letter-spacing:.025em;color:rgba(234,237,237,.93);opacity:1;transform:none;clip-path:inset(0 0 0 0);overflow-wrap:anywhere}
 .hero-motion.is-playing .acronym-letter{opacity:0;transform:translateY(-18px);animation:athena-letter .84s linear var(--letter-delay) forwards}
-.hero-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-32px);clip-path:inset(0 100% 0 0);animation:athena-reveal 1.28s cubic-bezier(.22,1,.36,1) var(--text-delay) forwards}
+.hero-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-32px);clip-path:inset(0 100% 0 0);animation:athena-reveal 1.28s cubic-bezier(.33,.55,.63,1) var(--text-delay) forwards}
 @keyframes athena-letter{to{opacity:1;transform:translateY(0)}}
 @keyframes athena-reveal{to{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}}
 .hero-motion .motion-replay{align-self:center;margin:15px 0 0;padding:6px 11px;border:1px solid rgba(221,195,143,.23);border-radius:8px;background:transparent;color:rgba(223,195,142,.8);font:600 .67rem system-ui,sans-serif;cursor:pointer}

@@ -602,15 +602,15 @@ footer{margin-top:75px;line-height:1.85}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none}.card,.engagement,.publication-card,.button{transition:none}}
 
 
-/* Athena connected-motion 10.30s (60fps video export). Gentle ease-out in SVG strokes, book and horizontal copy. Timings unchanged: base 0-.40s, stems .30-1.86s, top 1.79-2.14s, curls 2.20-3.885s, book 3.62-4.37s, orbits 4.17-5.29s, text 4.30-10.30s. Vertical initials remain linear. */
+/* Athena connected-motion 10.30s: softer ease-out and corrected SVG stroke-length geometry. Drawing paths use native SVG scaling so stroke-dasharray uses the same coordinate units as getTotalLength(), preventing premature completion and frozen frames on mobile exports. Base 0-.40s; stems .30-1.86s; top 1.79-2.14s; curls 2.20-3.885s; book 3.62-4.37s; rings 4.17-5.29s; text 4.30-10.30s. Vertical initials remain linear. */
 .hero-motion{--motion-ink:#dfc38e;--motion-ink-soft:#a7cdd2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;isolation:isolate;background:radial-gradient(circle at 50% 42%,rgba(223,195,142,.065),transparent 69%);padding:8px 0}
 .hero-motion .motion-figure{width:100%;max-width:470px;aspect-ratio:600/470}
 .hero-motion .motion-svg{display:block;width:100%;height:100%;overflow:visible}
-.hero-motion .pillar-path{stroke:var(--motion-ink);stroke-width:5;fill:none;vector-effect:non-scaling-stroke}
+.hero-motion .pillar-path{stroke:var(--motion-ink);stroke-width:8;fill:none}
 .hero-motion .book{stroke:var(--motion-ink-soft);stroke-width:4;vector-effect:non-scaling-stroke;transform-box:view-box}
 .hero-motion .book-left{transform-origin:245px 360px}.hero-motion .book-right{transform-origin:355px 360px}
-.hero-motion .orbit-trace{stroke:rgba(221,195,143,.52);stroke-width:1.6;vector-effect:non-scaling-stroke}
-.hero-motion .orbit-trace.second{stroke:rgba(153,201,209,.42);stroke-width:1.4}
+.hero-motion .orbit-trace{stroke:rgba(221,195,143,.52);stroke-width:2.5}
+.hero-motion .orbit-trace.second{stroke:rgba(153,201,209,.42);stroke-width:2.1}
 .hero-motion .orb-point{opacity:0;fill:#f5dca7;pointer-events:none}
 .hero-motion .orb-point.p2{fill:#a5ebf3}.hero-motion .orb-point.p3{fill:#fff0ca}
 .hero-motion:not(.is-playing) .draw{stroke-dashoffset:0}

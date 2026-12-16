@@ -1,643 +1,973 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Portfolio review revision v6, 2026-12-16. Architecture v0.3; Position Paper v0.5. Public architecture disclosure ceiling: Position Paper v0.5. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Research portfolio of SungSoo In, independent AI governance researcher and founder of Athena Governance Architecture: numeric Domain-Specific Checklists, individual judgment and reasons, bounded AI participation, and runtime governance." />
-  <meta name="author" content="SungSoo In" />
-  <title>SungSoo In | Athena Governance Architecture</title>
-  <link rel="canonical" href="https://heomussi.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="SungSoo In | Athena Governance Architecture" />
-  <meta property="og:description" content="Independent AI governance research on numeric checklists, individual judgment and reasons, bounded AI participation, and human oversight." />
-  <meta property="og:url" content="https://heomussi.github.io/" />
-  <meta name="twitter:card" content="summary" />
-
-  <style>
-    :root {
-      --bg: #0d1016;
-      --surface: #151922;
-      --surface-soft: #11151d;
-      --text: #eef0f4;
-      --muted: #aeb5c1;
-      --line: #2a303b;
-      --accent: #d7b46a;
-      --accent-soft: rgba(215, 180, 106, 0.11);
-      --max: 1080px;
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(215, 180, 106, 0.08), transparent 34rem),
-        var(--bg);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 14px 0;
-      background: rgba(13, 16, 22, 0.88);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-inner {
-      width: min(var(--max), calc(100% - 36px));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .brand {
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text);
-      outline: none;
-    }
-
-    .page {
-      width: min(var(--max), calc(100% - 36px));
-      margin: 0 auto;
-      padding: 58px 0 58px;
-    }
-
-    header {
-      padding: 18px 0 28px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.82rem;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3rem, 8vw, 6rem);
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      font-weight: 600;
-    }
-
-    .role {
-      margin-top: 20px;
-      font-size: clamp(1.12rem, 2.8vw, 1.55rem);
-      color: var(--text);
-    }
-
-    .founder {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .hero-project {
-      margin: 42px auto 0;
-      max-width: 900px;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(215, 180, 106, 0.06), rgba(255, 255, 255, 0.018));
-      text-align: left;
-    }
-
-    .project-label {
-      color: var(--accent);
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 9px;
-    }
-
-    .hero-project h2 {
-      margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      margin: 13px 0 0;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .statement {
-      margin-top: 24px;
-      padding: 17px 19px;
-      border-left: 3px solid var(--accent);
-      background: var(--accent-soft);
-      font-size: 1.04rem;
-    }
-
-    .button-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 26px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 11px 17px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.93rem;
-      transition: 0.18s ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      background: var(--accent);
-      color: #111;
-      outline: none;
-    }
-
-    .button.secondary {
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    .button.secondary:hover,
-    .button.secondary:focus-visible {
-      background: var(--text);
-      color: #111;
-    }
-
-    section {
-      margin-top: 64px;
-      padding: 38px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    section h2 {
-      margin: 0 0 15px;
-      font-size: 1.72rem;
-      line-height: 1.25;
-    }
-
-    section h3 {
-      margin: 0 0 9px;
-      font-size: 1.05rem;
-      line-height: 1.35;
-    }
-
-    section p {
-      margin: 0 0 15px;
-      color: var(--muted);
-    }
-
-    section p:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-intro {
-      max-width: 860px;
-    }
-
-    .version-line {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.88rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 25px;
-    }
-
-    .card {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      background: var(--surface-soft);
-    }
-
-    .card h3 {
-      color: var(--accent);
-    }
-
-    .card p {
-      font-size: 0.94rem;
-    }
-
-    .single-flow {
-      margin-top: 24px;
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-      overflow-x: auto;
-      padding: 6px 2px 12px;
-      scrollbar-width: thin;
-    }
-
-    .flow-node {
-      min-width: 170px;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.018);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.92rem;
-      line-height: 1.35;
-    }
-
-    .flow-node.accent {
-      border-color: rgba(215, 180, 106, 0.65);
-      background: var(--accent-soft);
-    }
-
-    .flow-arrow {
-      min-width: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 1.05rem;
-    }
-
-    .record-note,
-    .boundary-note {
-      margin-top: 22px;
-      padding: 17px 19px;
-      border-left: 3px solid var(--accent);
-      background: rgba(255, 255, 255, 0.022);
-      color: var(--muted);
-    }
-
-    .path-card strong {
-      color: var(--text);
-    }
-
-    .engagement-list {
-      display: grid;
-      gap: 13px;
-      margin-top: 22px;
-    }
-
-    .engagement {
-      padding: 17px 18px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--surface-soft);
-    }
-
-    .engagement .title {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .engagement .meta {
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .researcher {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .researcher .links {
-      display: grid;
-      gap: 8px;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .researcher .links a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .researcher .links a:hover,
-    .researcher .links a:focus-visible {
-      text-decoration: underline;
-      outline: none;
-    }
-
-    footer {
-      margin-top: 54px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 820px) {
-      nav {
-        position: static;
-      }
-
-      .nav-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-
-      .researcher {
-        grid-template-columns: 1fr;
-      }
-
-      .researcher .links {
-        text-align: left;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        width: min(100% - 24px, var(--max));
-        padding-top: 36px;
-      }
-
-      .nav-inner {
-        width: min(100% - 24px, var(--max));
-      }
-
-      .hero-project,
-      section {
-        padding: 25px 20px;
-        border-radius: 18px;
-      }
-
-      section {
-        margin-top: 44px;
-      }
-
-      .button-row {
-        flex-direction: column;
-      }
-
-      .button {
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SungSoo In's independent research portfolio for Athena Governance Architecture: Numbers, Reasons, Boundaries.">
+<title>SungSoo In | Athena Governance Architecture</title>
+<meta name="author" content="SungSoo In">
+<link rel="canonical" href="https://heomussi.github.io/">
+<meta property="og:url" content="https://heomussi.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23101926%22/%3E%3Cpath%20d%3D%22M19%2014h26M22%2019h20M28%2024v27m5-27v27m5-27v27M22%2054h20%22%20stroke%3D%22%23dcc18c%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Athena Governance Architecture: Numbers. Reasons. Boundaries."><meta property="og:description" content="Independent research by SungSoo In on numeric Domain-Specific Checklists, human judgment and reasons, and bounded AI participation.">
+<style>
+:root {
+  --bg: #090f18;
+  --panel: #101926;
+  --panel-2: #142130;
+  --line: rgba(217, 225, 229, 0.13);
+  --ink: #f4f0e8;
+  --muted: #adbbc4;
+  --gold: #dcc18c;
+  --cool: #9fbec9;
+  --display: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; font-family:var(--ui); color:var(--ink); line-height:1.7;
+  background:
+   radial-gradient(ellipse 44% 34% at 88% 10%, rgba(204,173,112,.10),transparent 75%),
+   radial-gradient(ellipse 40% 42% at 12% 27%, rgba(80,129,146,.08),transparent 74%),var(--bg);
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background-image:linear-gradient(rgba(226,234,232,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(226,234,232,.035) 1px,transparent 1px);
+  background-size:82px 82px; opacity:.8;
+  mask-image:linear-gradient(#000,transparent 85%);
+}
+a { color:inherit; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--gold);outline-offset:4px; }
+.topbar {
+  width:100%; border-bottom:1px solid var(--line);
+  background:rgba(9,15,24,.85);
+}
+.top-inner {
+  width:min(1180px,calc(100% - 48px)); margin:auto;
+  min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand {
+  text-decoration:none; font-family:var(--display);font-size:1.15rem;
+  letter-spacing:.12em; color:var(--ink);
+}
+.brand::before { content:"✧"; color:var(--gold); padding-right:12px;font-family:var(--ui); }
+.nav { display:flex; align-items:center; gap:clamp(12px,2.5vw,32px);flex-wrap:wrap; }
+.nav a { text-decoration:none; font-size:.75rem; text-transform:uppercase; letter-spacing:.11em; font-weight:650; color:#c4ced5; }
+.nav a:hover { color:var(--gold); }
+.container { width:min(1180px,calc(100% - 48px)); margin:auto; }
+.founder {
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:41px 0 19px;
+  color:var(--muted);font-size:.82rem;
+}
+.founder strong { font-weight:650; color:var(--ink); }
+.founder .pipe { opacity:.35; }
+.hero {
+  display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  grid-template-areas:"name art" "words art" "intro art" "actions art";
+  column-gap:clamp(24px,3vw,52px); align-items:center;
+  padding:clamp(29px,4.8vw,68px);
+  background:linear-gradient(135deg,rgba(25,36,49,.98),rgba(11,22,33,.97));
+  border:1px solid rgba(220,193,140,.19);border-radius:25px;
+  box-shadow:0 35px 90px rgba(0,0,0,.22);
+  overflow:hidden; isolation:isolate;position:relative;
+}
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 80% 34%,rgba(220,193,140,.12),transparent 42%);
+}
+.hero-name { grid-area:name;align-self:end; }
+.kicker {
+  color:var(--gold); font-size:.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.16em;
+}
+.hero-name h1 {
+  font-family:var(--display);font-size:clamp(1.35rem,2.5vw,2rem);
+  font-weight:500;letter-spacing:-.02em;margin:7px 0 22px;
+}
+.phrase { grid-area:words;align-self:center;margin:0; }
+.phrase span {
+  display:block; font-family:var(--display);
+  font-size:clamp(3.15rem,5.9vw,5.5rem);line-height:1.055;
+  letter-spacing:-.055em; font-weight:500;
+  color:var(--ink); /* identical for ALL three words */
+}
+.phrase span+span { margin-top:5px; }
+.hero-art { grid-area:art; min-width:0;align-self:center; }
+.hero-intro { grid-area:intro; align-self:start;padding-top:28px;max-width:500px; }
+.hero-intro p { margin:0; font-size:.96rem; color:#c4cdd3; line-height:1.8; }
+.hero-actions { grid-area:actions;display:flex;flex-wrap:wrap;gap:10px;margin-top:27px;align-self:start; }
+.button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:10px 17px; border-radius:9px;
+  border:1px solid #BBA474; background:#182331; color:#E1CC9D;
+  text-decoration:none; text-align:center; font-size:.80rem;
+  font-weight:650; line-height:1.4; letter-spacing:.015em;
+  max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+/* Main research CTA remains filled while all other actions share the same button geometry. */
+.button.primary { background:var(--gold); border-color:var(--gold); color:#111b24; }
+.button.ghost, .button.outline { background:#182331; border-color:#BBA474; color:#E1CC9D; }
+.button:hover { text-decoration:none; transform:translateY(-1px); }
+.button.primary:hover { background:#edcf94; border-color:#edcf94; }
+.button.ghost:hover, .button.outline:hover {
+  background:#26394A; border-color:#E8C994; color:#F4E0B7;
+}
+.button:active { transform:translateY(0); }
+.hero-art .athena-motion { max-width:unset; }
+.hero-art .motion-figure { max-width:510px; }
+.hero-art .athena-expansion { margin-top:4px; }
+.section {
+  margin-top:32px; padding:clamp(27px,4.5vw,55px);
+  border-radius:22px; border:1px solid var(--line);
+  background:rgba(16,25,38,.79);
+}
+.section-label { color:var(--gold);font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;font-weight:750; }
+.section h2 { margin:6px 0 13px; font:500 clamp(2rem,3.2vw,3rem)/1.18 var(--display);letter-spacing:-.03em; }
+.section-intro { margin:0;color:var(--muted);font-size:.94rem; }
+.triad { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:27px; }
+.triad article {
+  background:rgba(255,255,255,.028);border:1px solid var(--line);
+  border-radius:15px; padding:24px; min-width:0;
+}
+.triad h3 {
+  font-family:var(--display);font-size:1.7rem;font-weight:500;color:var(--ink);
+  letter-spacing:-.025em;margin:0 0 12px;
+}
+.triad p { margin:0;color:var(--muted);font-size:.86rem;line-height:1.75; }
+.research-grid { display:grid;grid-template-columns:1.2fr .8fr;gap:18px; margin-top:25px; }
+.research-grid>article { padding:24px;border:1px solid var(--line);border-radius:15px; background:rgba(255,255,255,.025); }
+.research-grid h3 { font-size:1.08rem;line-height:1.5;margin:0 0 12px;font-weight:650; }
+.research-grid p { color:var(--muted);margin:0 0 14px;font-size:.89rem; }
+.resourcelinks { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.resourcelinks .button { min-height:44px; }
+.foot {
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  margin:40px auto 32px; color:#91a3af;font-size:.76rem;
+}
+.foot a { color:#bfccd4; }
+@media(max-width:920px) {
+ .hero {grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "words" "art" "intro" "actions";}
+ .hero-name h1{margin-bottom:20px}
+ .hero-art {margin-top:8px}
+ .hero-art .motion-figure {max-width:490px}
+ .hero-intro {padding-top:12px}
+ .hero-actions {margin-top:22px}
+ .phrase span {font-size:clamp(3.2rem,10vw,5.1rem);}
+}
+@media(max-width:620px) {
+ .container,.top-inner {width:min(100% - 28px,1180px);}
+ .top-inner {min-height:62px}
+ .nav {gap:14px}
+ .nav a {font-size:.68rem}
+ .nav a:nth-child(2) {display:none}
+ .founder {margin:27px 0 16px;font-size:.76rem}
+ .hero {padding:27px 19px;border-radius:18px}
+ .hero-name h1{font-size:1.45rem}
+ .phrase span {font-size:clamp(2.75rem,12vw,4.15rem)}
+ .hero-intro p {font-size:.89rem}
+ .hero-actions .button {flex:1 1 auto}
+ .triad,.research-grid {grid-template-columns:1fr}
+ .section {padding:26px 19px;margin-top:19px}
+ .section h2 {font-size:2.1rem}
+ .foot {flex-direction:column;gap:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto }
+ .button {transition:none;transform:none}
+}
+
+/* 10.3-second connected motion. Gentler ease-out, sampled at constant 60 FPS for video. */
+.athena-motion {--motion-ink:#dfc38e; --motion-ink-soft:#a7cdd2;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;isolation:isolate}
+.motion-figure{position:relative;width:100%;max-width:470px;aspect-ratio:600/470;display:grid;place-items:center}
+.motion-svg{display:block;width:100%;height:100%;overflow:visible;color:var(--motion-ink)}
+.motion-svg .pillar-path{stroke:var(--motion-ink);stroke-width:8;fill:none}
+.motion-svg .pillar-path.curl{stroke-width:4.8}
+.motion-svg .book{stroke:var(--motion-ink-soft);stroke-width:4;vector-effect:non-scaling-stroke}
+.motion-svg .book-left{transform-box:view-box;transform-origin:245px 360px}
+.motion-svg .book-right{transform-box:view-box;transform-origin:355px 360px}
+.motion-svg .orbit-trace{stroke:rgba(221,195,143,.52);stroke-width:2.5}
+.motion-svg .orbit-trace.second{stroke:rgba(153,201,209,.42);stroke-width:2.1}
+.motion-svg .orbit-trace.third{stroke:rgba(235,229,208,.30);stroke-width:1.9}
+.motion-svg .orb-point{opacity:0;fill:#f5dca7;pointer-events:none}
+.motion-svg .orb-point.p2{fill:#a5ebf3}.motion-svg .orb-point.p3{fill:#fff0ca}
+.athena-motion:not(.is-playing) .motion-svg .draw{stroke-dashoffset:0}
+.athena-motion.is-playing .motion-svg .draw{stroke-dasharray:var(--ink-length);stroke-dashoffset:var(--ink-length);animation:athena-ink var(--t) cubic-bezier(.33,.55,.63,1) var(--d) forwards}
+.athena-motion.is-playing .motion-svg .book-left{transform:scaleX(.05);opacity:0;animation:athena-unfold-left .75s cubic-bezier(.33,.55,.63,1) 3.62s forwards}
+.athena-motion.is-playing .motion-svg .book-right{transform:scaleX(.05);opacity:0;animation:athena-unfold-right .75s cubic-bezier(.33,.55,.63,1) 3.62s forwards}
+.athena-motion.is-playing .motion-svg .orb-point.p1{animation:athena-orb-light .28s cubic-bezier(.33,.55,.63,1) 5.00s forwards}
+.athena-motion.is-playing .motion-svg .orb-point.p2{animation:athena-orb-light .28s cubic-bezier(.33,.55,.63,1) 5.08s forwards}
+.athena-motion.is-playing .motion-svg .orb-point.p3{animation:athena-orb-light .28s cubic-bezier(.33,.55,.63,1) 5.14s forwards}
+@keyframes athena-ink{from{stroke-dashoffset:var(--ink-length)}to{stroke-dashoffset:0}}
+@keyframes athena-unfold-left{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes athena-unfold-right{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes athena-orb-light{from{opacity:0}to{opacity:1}}
+.athena-expansion{width:min(100%,345px);display:grid;gap:1px;padding:2px 7px 0}
+.athena-motion.is-playing .athena-expansion{opacity:0;animation:athena-expansion-visible .08s ease-out 4.30s forwards}
+@keyframes athena-expansion-visible{to{opacity:1}}
+.expansion-heading{font-family:var(--font-interface,system-ui),sans-serif;color:rgba(223,195,142,.6);font-size:.64rem;letter-spacing:.29em;text-align:center;margin:0 0 7px}
+.acronym-row{display:grid;grid-template-columns:33px minmax(0,1fr);align-items:center;min-height:26px;gap:8px;border-bottom:1px solid rgba(219,197,157,.095);font-family:var(--font-interface,system-ui),sans-serif}
+.acronym-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.2;font-weight:650;color:var(--motion-ink);opacity:1;transform:none}
+.acronym-rest{font-size:.82rem;letter-spacing:.025em;color:rgba(234,237,237,.93);opacity:1;transform:none;clip-path:inset(0 0 0 0);white-space:normal;overflow-wrap:anywhere}
+.athena-motion.is-playing .acronym-letter{opacity:0;transform:translateY(-18px);animation:athena-letter .84s linear var(--letter-delay) forwards}
+.athena-motion.is-playing .acronym-rest{opacity:0;transform:translateX(-32px);clip-path:inset(0 100% 0 0);animation:athena-reveal 1.28s cubic-bezier(.33,.55,.63,1) var(--text-delay) forwards}
+@keyframes athena-letter{to{opacity:1;transform:translateY(0)}}
+@keyframes athena-reveal{to{opacity:1;transform:translateX(0);clip-path:inset(0 0 0 0)}}
+.motion-replay{align-self:center;margin:15px 0 0;padding:6px 11px;border:1px solid rgba(221,195,143,.23);border-radius:8px;background:transparent;color:rgba(223,195,142,.8);font:600 .67rem var(--font-interface,system-ui),sans-serif;cursor:pointer;letter-spacing:.04em}
+.motion-replay:hover{background:rgba(221,195,143,.08)}.motion-replay:focus-visible{outline:2px solid var(--motion-ink);outline-offset:3px}
+@media(max-width:850px){.motion-figure{max-width:390px}.athena-expansion{width:min(100%,345px)}}
+@media(max-width:600px){.motion-figure{max-width:330px}.acronym-row{min-height:27px}.athena-expansion{max-width:312px}}
+@media(prefers-reduced-motion:reduce){
+.athena-motion:not(.motion-user-started) .motion-svg .draw{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+.athena-motion:not(.motion-user-started) .motion-svg .book{animation:none!important;opacity:1!important;transform:none!important}
+.athena-motion:not(.motion-user-started) .orbital-points{display:none!important}
+.athena-motion:not(.motion-user-started) .acronym-letter,.athena-motion:not(.motion-user-started) .acronym-rest{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+}
+
+
+/* Post-QA improvements: layout, accessibility, responsive scaling. */
+.nav{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+.nav a{font-size:clamp(.76rem,.8vw,.85rem);padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:620px){.nav a:nth-child(2){display:inline-flex}.nav{gap:8px 13px}}
+@media(max-width:520px){.top-inner{flex-wrap:wrap;padding:9px 0}.nav{width:100%;justify-content:flex-start;column-gap:clamp(10px,3vw,20px)}}
+.brand{white-space:nowrap;flex-shrink:0}
+.hero {grid-template-areas:"name art" "words art" "intro art" "actions art";}
+.research-question{margin:18px 0 20px;padding:18px 22px;border-left:3px solid var(--gold);background:rgba(220,193,140,.05);color:var(--ink);font:500 clamp(1.05rem,1.7vw,1.3rem)/1.55 var(--display)}
+.research-question strong{display:block;margin-bottom:6px;font:700 .67rem var(--ui);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.single-flow {display:flex;align-items:center;gap:9px;overflow-x:auto;scrollbar-width:thin;padding:19px 9px 21px;margin-top:16px;border:1px solid var(--line);border-radius:13px;overscroll-behavior-x:contain}
+.section h2,.triad h3,.research-grid h3,.phrase span,.nav a,.button{overflow-wrap:anywhere}
+.flow-node {flex:0 0 auto;max-width:250px;min-width:112px;padding:10px 13px;text-align:center;color:#e1e8ec;background:#1b2937;border:1px solid rgba(171,191,204,.28);border-radius:9px;font-size:.8rem;line-height:1.55}
+.flow-node.accent {border-color:rgba(220,193,140,.67);color:#e2c995}
+.flow-arrow {flex:0 0 auto;color:var(--gold);font-size:1.1rem}
+.flow-hint,.version-line {margin:13px 0;color:var(--muted);font-size:.8rem}
+.record-note,.boundary-note {margin-top:18px;padding:20px 22px;border-radius:13px;border-left:3px solid rgba(220,193,140,.7);background:rgba(220,193,140,.04);color:#cad3da;font-size:.9rem}
+.architecture-cards h3 {font:650 clamp(1.1rem,2vw,1.38rem)/1.45 var(--ui);letter-spacing:0}
+.engagement-list {display:grid;gap:12px;margin-top:22px}
+.engagement {border:1px solid var(--line);border-radius:13px;padding:20px 23px;background:rgba(255,255,255,.02)}
+.engagement h3{font-size:.95rem;margin:0 0 7px}
+.engagement p{font-size:.86rem;margin:0;color:var(--muted)}
+.engagement a{color:var(--gold);text-underline-offset:4px}
+.section>p:not(.section-intro):not(.flow-hint):not(.version-line):not(.research-question){color:#b9c7d0;font-size:.92rem}
+.motion-controls {display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:15px}
+.motion-controls .motion-replay {min-height:44px;min-width:95px;padding:9px 16px;margin:0;font-size:.75rem}
+.motion-controls .motion-replay:disabled{opacity:.45;cursor:not-allowed}
+.athena-motion.is-paused .motion-svg *, .athena-motion.is-paused .athena-expansion, .athena-motion.is-paused .athena-expansion * {animation-play-state:paused!important}
+@media(max-width:920px){.hero{grid-template-areas:"name" "words" "actions" "art" "intro"}}
+@media(max-width:920px){.hero-actions{margin:14px 0 5px;display:flex}.hero-art{margin-top:14px}}
+@media(max-width:620px){.hero-actions{justify-content:flex-start}.hero-actions .button{flex:1 1 170px}}
+@media(max-width:390px){.phrase span{font-size:clamp(2.5rem,11.5vw,3rem)}.brand{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.athena-motion:not(.motion-user-started) .athena-expansion{opacity:1!important;animation:none!important}}
+
+/* Interactive architecture figures v4. Responsive layout retained. */
+.arch-diagram{max-width:100%;min-width:0;margin:24px 0 18px;padding:clamp(18px,2.7vw,32px);background:linear-gradient(140deg,#0f1a28,#10202d 75%,#121a24);border:1px solid rgba(220,193,140,.24);border-radius:20px;overflow:visible}
+.arch-interaction-tip{font-size:.83rem;color:#bdcbd4;margin:0 0 26px;line-height:1.6}
+.arch-stage{min-width:0}
+.arch-stage-label{display:block;margin-bottom:12px;font-weight:740;letter-spacing:.17em;font-size:.69rem;color:#d8be90}
+.arch-sequence{display:grid;grid-template-columns:repeat(var(--arch-count,5), minmax(0,1fr));gap:23px;align-items:stretch}
+.arch-stage:has(.arch-step:nth-child(4):last-child) .arch-sequence{--arch-count:4}
+.arch-stage:has(.arch-step:nth-child(3):last-child) .arch-sequence{--arch-count:3;max-width:850px;margin-left:auto;margin-right:auto}
+.arch-step{min-width:0;position:relative;display:flex}
+.arch-step:not(:last-child)::after{content:'→';color:#d9c190;position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:1.27rem;font-weight:700;pointer-events:none}
+.arch-node{appearance:none;font:600 clamp(.73rem,.98vw,.89rem)/1.42 var(--ui);letter-spacing:0;color:#e8eef2;border:1px solid rgba(168,191,205,.46);border-radius:12px;background:#1c2d3b;min-width:0;width:100%;min-height:72px;padding:15px 13px;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;overflow-wrap:anywhere;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.04);transition:background .2s,border-color .2s,box-shadow .2s}
+.arch-node:hover{background:#293d4e;border-color:#dec591;box-shadow:0 0 0 2px rgba(222,197,145,.16)}
+.arch-node:focus-visible{outline:3px solid #e2c992;outline-offset:3px;background:#2b4053}
+.arch-node .node-hint{flex:0 0 auto;display:inline-flex;color:#dbbf8d;font:700 .82rem var(--ui);align-self:flex-start;opacity:.8}
+.arch-node.key-node{color:#e7cd98;border-color:#bfaa7b;background:#23313d;font-size:.97rem}
+.arch-node.record-node{border-color:#c6b183;background:#2a3037;color:#f0d4a1;min-height:64px}
+.arch-stage-note{font-size:.75rem;color:#aec0c9;line-height:1.55;margin:10px 0 0;padding:0 2px}
+.arch-down{height:45px;display:grid;place-items:center;position:relative}
+.arch-down span{width:2px;height:22px;background:rgba(222,194,137,.85);position:relative;display:block}
+.arch-down span::after{position:absolute;bottom:-6px;left:-4px;width:10px;height:10px;border-bottom:2px solid #dec28a;border-right:2px solid #dec28a;transform:rotate(45deg);content:''}
+.arch-controller-centre{width:min(340px,100%);margin:0 auto}
+.arch-fork{height:59px;position:relative;width:100%;margin:0 auto}
+.fork-stem{position:absolute;width:2px;height:23px;top:0;left:calc(50% - 1px);background:#d6b984}
+.fork-rail{position:absolute;height:2px;top:22px;left:16.6667%;width:66.6666%;background:#d6b984}
+.fork-drops{position:absolute;top:23px;left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.fork-drops i{width:2px;height:35px;background:#d6b984;justify-self:center}
+.fork-drops i::after{content:'';display:block;position:relative;top:27px;left:-4px;width:10px;height:10px;transform:rotate(45deg);border-right:2px solid #d6b984;border-bottom:2px solid #d6b984}
+.arch-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.arch-path-card{min-width:0;border:1px solid rgba(179,197,207,.3);border-radius:15px;padding:18px 14px 16px;background:rgba(222,234,241,.04);display:flex;flex-direction:column;align-items:stretch}
+.path-eyebrow{color:#e6c98e;font-size:.78rem;font-weight:760;letter-spacing:.12em;margin:0 0 12px;text-align:center}
+.arch-chain{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.arch-chain-item{width:100%;min-width:0}
+.arch-chain .arch-node{min-height:54px;padding:10px;font-size:.82rem}
+.chain-arrow{text-align:center;color:#dec28a;font-size:1.28rem;line-height:1.35;margin:2px 0}
+.path-desc{font-size:.75rem;color:#aebfca;line-height:1.6;margin:12px 1px 2px}
+.arch-branch-caption{display:none}
+.arch-merge{height:61px;position:relative}
+.merge-stems{position:absolute;top:0;left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.merge-stems i{background:#d6b984;justify-self:center;width:2px;height:24px}
+.merge-rail{position:absolute;top:23px;left:16.6667%;width:66.6667%;height:2px;background:#d6b984}
+.merge-drop{position:absolute;left:calc(50% - 1px);top:24px;width:2px;height:30px;background:#d6b984}
+.merge-drop::after{content:'';position:absolute;bottom:-4px;left:-4px;width:10px;height:10px;border-right:2px solid #d6b984;border-bottom:2px solid #d6b984;transform:rotate(45deg)}
+.arch-record{width:min(600px,100%);margin:auto;text-align:center}
+.arch-record p{color:#adbdc7;font-size:.73rem;margin:11px 0 0;line-height:1.55}
+.arch-note{border-left:3px solid #cbb079;background:rgba(226,203,149,.065);border-radius:8px;padding:16px 18px;color:#cedbe2;margin-top:20px;font-size:.83rem;line-height:1.65}
+.arch-note strong{color:#e6ca98}
+/* Source explanation modal */
+.athena-info-dialog{width:min(540px,calc(100% - 26px));max-height:min(87vh,850px);margin:auto;padding:28px;border-radius:18px;border:1px solid #b99e70;box-shadow:0 32px 80px #0009;color:#eaf0f2;background:linear-gradient(140deg,#172637,#101c2a);overflow-y:auto}
+.athena-info-dialog::backdrop{background:rgba(2,8,15,.77);backdrop-filter:blur(5px)}
+.athena-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.dialog-kicker{color:#e4c88f;letter-spacing:.13em;font-weight:720;font-size:.69rem}
+.athena-dialog-header h3{font:500 clamp(1.35rem,3vw,1.85rem)/1.22 var(--display);color:#f4f0e8;margin:12px 0 14px}
+.athena-dialog-close{font-size:1.7rem;line-height:1;min-width:44px;min-height:44px;color:#e9d4aa;background:#22313f;border:1px solid #9a8763;border-radius:9px;cursor:pointer}
+.athena-dialog-close:hover{background:#304657}
+#athena-dialog-description{font-size:.94rem;line-height:1.86;color:#dae4e9;margin:6px 0 20px}
+.athena-dialog-source{font-size:.77rem;color:#c0d0d9;display:flex;justify-content:space-between;gap:11px;flex-wrap:wrap;border-top:1px solid #75828d55;padding-top:15px}
+.athena-dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.athena-dialog-actions a{font-size:.75rem;min-height:44px;max-width:100%}
+.dialog-caveat{font-size:.74rem;color:#a7b6bf;line-height:1.65;margin:14px 0 0}
+.flow-hint{font-size:.85rem;color:#b9c9d0;line-height:1.55}
+@media(max-width:1020px){
+ .arch-sequence{grid-template-columns:1fr;gap:0}
+ .arch-step{display:flex;flex-direction:column}
+ .arch-step:not(:last-child)::after{content:'↓';position:static;transform:none;align-self:center;height:28px;line-height:28px;font-size:1.25rem}
+ .arch-node{min-height:54px;font-size:.86rem}
+ .arch-path-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .arch-path-card{padding:13px 9px}
+ .arch-chain .arch-node{font-size:.76rem;padding:9px 7px}
+}
+@media(max-width:720px){
+ .arch-diagram{padding:17px 12px;margin-top:17px}
+ .arch-path-grid{grid-template-columns:1fr;gap:13px}
+ .arch-branch-caption{display:block;grid-column:1/-1;font-size:.73rem;text-align:center;color:#d8be8c;letter-spacing:.1em;font-weight:700;margin:0 0 2px}
+ .arch-fork{height:34px}
+ .arch-fork .fork-stem{height:28px}
+ .arch-fork .fork-rail,.arch-fork .fork-drops{display:none}
+ .arch-merge{height:35px}
+ .merge-stems,.merge-rail{display:none}
+ .merge-drop{top:0;height:29px}
+ .arch-path-card{padding:14px}
+ .arch-chain .arch-node{font-size:.86rem}
+ .arch-path-card .arch-chain-item{max-width:100%}
+ .arch-node{font-size:.9rem}
+ .arch-stage-label{font-size:.7rem}
+ .athena-info-dialog{padding:20px 17px}
+ .athena-dialog-actions{display:grid;grid-template-columns:1fr}
+ .athena-dialog-actions a{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.arch-node{transition:none}.athena-info-dialog::backdrop{backdrop-filter:none}}
+
+/* Explanatory references preserve the existing routing and responsive layout. */
+.arch-reference{appearance:none;font:inherit;color:var(--gold);background:transparent;border:0;border-bottom:1px solid rgba(220,193,140,.55);padding:4px 2px;cursor:pointer;line-height:1.55;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.arch-return-link{display:inline-block;margin-top:9px;color:var(--gold);font-size:.77rem;line-height:1.6;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
+.record-actions{margin-top:17px}
+.record-actions .button{cursor:pointer;font-family:var(--ui)}
+.record-note h3{font:650 1.05rem/1.5 var(--ui);margin:0 0 12px;color:var(--ink)}
+.record-note p{margin:0}
+.case-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+.case-zones>div{min-width:0}
+.case-zones dt{font-weight:650;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.case-zones dd{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.75}
+#initial-threshold{scroll-margin-top:24px}
+@media(max-width:920px){.case-zones{grid-template-columns:1fr}}
+
+</style>
 </head>
-
 <body>
-  <nav aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#top">SungSoo In</a>
-      <div class="nav-links">
-        <a href="#athena">Athena</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#engagement">Engagement</a>
-        <a href="#contact">Contact</a>
-      </div>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#top">ATHENA</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="container" id="top">
+  <div class="founder"><strong>SungSoo In</strong><span class="pipe">|</span>Independent Researcher · AI Governance Architect · Founder</div>
+
+  <section class="hero" id="overview" aria-label="Athena Governance Architecture overview">
+    <div class="hero-name">
+      <div class="kicker">Independent AI Governance Research</div>
+      <h1>Athena Governance Architecture</h1>
     </div>
-  </nav>
+    <h2 class="phrase" aria-label="Numbers. Reasons. Boundaries."><span>Numbers.</span><span>Reasons.</span><span>Boundaries.</span></h2>
+    <div class="hero-actions">
+      <a class="button primary" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/Athena_Position_Paper_v0.5.pdf">Read Position Paper v0.5</a>
+      <a class="button ghost" href="#contact">Research &amp; Cooperation</a>
+    </div>
+    <div class="hero-art" role="group" aria-label="Animated Athena column, book, orbital rings, and acronym">
+      <div class="athena-motion" id="athena-motion" role="group" aria-label="Athena Governance Architecture logo animation: an Ionic column emerges, a book opens, three orbital rings and lights appear, followed by the A T H E N A acronym">
+  <div class="motion-figure">
+    <svg class="motion-svg" viewBox="0 0 600 470" role="img" aria-label="Athena column and open book, inspired by the author's established logo" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="athena-orb-glow" x="-350%" y="-350%" width="800%" height="800%"><feGaussianBlur stdDeviation="4" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <g class="orbit-traces" fill="none" stroke-linecap="round">
+        <path class="orbit-trace draw" style="--d:4.17s;--t:1.00s" d="M300 6 A290 226 0 1 1 300 458 A290 226 0 1 1 300 6" />
+        <path class="orbit-trace second draw" style="--d:4.24s;--t:1.05s" d="M526.899 333 A262 202 0 1 1 73.101 131 A262 202 0 1 1 526.899 333" />
+        <path class="orbit-trace third draw" style="--d:4.31s;--t:1.10s" d="M97.35 321 A234 178 0 1 1 502.65 143 A234 178 0 1 1 97.35 321" />
+      </g>
+      <g class="book book-left" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M240 219 C203 188 159 173 112 184 L87 357 Q166 337 240 376"/>
+        <path d="M241 236 C205 206 162 195 130 204 L108 339 Q180 328 241 359"/>
+        <path d="M242 251 C204 225 172 217 145 224 L128 322 Q193 318 242 345"/>
+      </g>
+      <g class="book book-right" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M360 219 C397 188 441 173 488 184 L513 357 Q434 337 360 376"/>
+        <path d="M359 236 C395 206 438 195 470 204 L492 339 Q420 328 359 359"/>
+        <path d="M358 251 C396 225 428 217 455 224 L472 322 Q407 318 358 345"/>
+      </g>
+      <g class="pillar" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="pillar-path draw" style="--d:0.000s;--t:0.220s" d="M220 430 H380" />
+        <path class="pillar-path draw" style="--d:0.060s;--t:0.260s" d="M235 410 H365" />
+        <path class="pillar-path draw" style="--d:0.130s;--t:0.270s" d="M254 392 H346" />
+        <path class="pillar-path draw" style="--d:0.300s;--t:1.130s" d="M268 382 V156" />
+        <path class="pillar-path draw" style="--d:0.340s;--t:1.180s" d="M281 382 V154" />
+        <path class="pillar-path draw" style="--d:0.380s;--t:1.230s" d="M294 382 V154" />
+        <path class="pillar-path draw" style="--d:0.420s;--t:1.280s" d="M307 382 V154" />
+        <path class="pillar-path draw" style="--d:0.460s;--t:1.320s" d="M320 382 V154" />
+        <path class="pillar-path draw" style="--d:0.500s;--t:1.360s" d="M333 382 V156" />
+        <path class="pillar-path draw" style="--d:1.790s;--t:0.160s" d="M244 112 H356" />
+        <path class="pillar-path draw" style="--d:1.840s;--t:0.210s" d="M255 127 H345" />
+        <path class="pillar-path draw" style="--d:1.900s;--t:0.240s" d="M264 142 H336" />
+        <path class="pillar-path curl draw" data-curve="left-outer" style="--d:2.200s;--t:1.560s" d="M256 155 C250 148 239 148 235 154 C224 167 231 184 245 183" />
+        <path class="pillar-path curl draw" data-curve="left-inner" style="--d:2.200s;--t:1.560s" d="M245 183 C255 182 259 171 255 166 C251 159 239 163 240 169" />
+        <path class="pillar-path curl draw" data-curve="right-outer" style="--d:2.200s;--t:1.595s" d="M344 155 C350 148 361 148 365 154 C376 167 369 184 355 183" />
+        <path class="pillar-path curl draw" data-curve="right-inner" style="--d:2.200s;--t:1.595s" d="M355 183 C345 182 341 171 345 166 C349 159 361 163 360 169" />
+      </g>
+      <g class="orbital-points" aria-hidden="true">
+        <circle class="orb-point p1" r="4.3" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="8s" begin="5.00s" repeatCount="indefinite" path="M300 6 A290 226 0 1 1 300 458 A290 226 0 1 1 300 6"/></circle>
+        <circle class="orb-point p2" r="3.8" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="11s" begin="5.08s" repeatCount="indefinite" path="M526.899 333 A262 202 0 1 1 73.101 131 A262 202 0 1 1 526.899 333"/></circle>
+        <circle class="orb-point p3" r="3.3" cx="0" cy="0" filter="url(#athena-orb-glow)"><animateMotion dur="15s" begin="5.14s" repeatCount="indefinite" path="M97.35 321 A234 178 0 1 1 502.65 143 A234 178 0 1 1 97.35 321"/></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="athena-expansion" role="group" aria-label="ATHENA: AI acts with Trust, Human Authority, and Evidence, taking Necessary Action">
+    <div class="expansion-heading">A · T · H · E · N · A</div>
+    <div class="acronym-row" style="--letter-delay:4.40s;--text-delay:4.62s"><span class="acronym-letter">A</span><span class="acronym-rest">AI acts with</span></div>
+    <div class="acronym-row" style="--letter-delay:5.28s;--text-delay:5.50s"><span class="acronym-letter">T</span><span class="acronym-rest">Trust</span></div>
+    <div class="acronym-row" style="--letter-delay:6.16s;--text-delay:6.38s"><span class="acronym-letter">H</span><span class="acronym-rest">Human Authority</span></div>
+    <div class="acronym-row" style="--letter-delay:7.04s;--text-delay:7.26s"><span class="acronym-letter">E</span><span class="acronym-rest">Evidence</span></div>
+    <div class="acronym-row" style="--letter-delay:7.92s;--text-delay:8.14s"><span class="acronym-letter">N</span><span class="acronym-rest">Necessary</span></div>
+    <div class="acronym-row" style="--letter-delay:8.80s;--text-delay:9.02s"><span class="acronym-letter">A</span><span class="acronym-rest">Action</span></div>
+  </div>
+  <div class="motion-controls" role="group" aria-label="Athena animation controls"><button type="button" class="motion-replay" id="motion-replay" aria-label="Replay 10.3-second Athena logo intro">↺ Replay intro</button><button type="button" class="motion-replay" id="motion-pause" aria-label="Pause Athena animation" aria-pressed="false">Ⅱ Pause</button></div>
+</div>
+    </div>
+    <div class="hero-intro">
+      <p>An integrated AI Governance Architecture connecting numeric Domain-Specific Checklists, individually preserved judgments and natural-language reasons, and bounded AI participation within legitimate Authority and separately valid, bounded Permission.</p>
+    </div>
 
-  <main id="top" class="page">
-    <header>
-      <div class="eyebrow">Independent AI Governance Research</div>
-      <h1>SungSoo In</h1>
-      <div class="role">AI Governance Architect · Independent Researcher</div>
-      <div class="founder">Founder, Athena Governance Architecture</div>
+  </section>
 
-      <div id="athena" class="hero-project">
-        <div class="project-label">Featured Project · Architecture v0.3 · Position Paper v0.5</div>
-        <h2>Athena Governance Architecture</h2>
-        <p class="subtitle"><strong>Numeric Checklists, Individual Judgment, and Bounded AI Participation.</strong></p>
-        <p class="subtitle">Athena preserves each participant's separate numeric checklist response and their own reasons, and governs the bounded AI actions authorized by legitimate human or institutional <strong>Authority</strong>. It is one integrated governance architecture under development.</p>
+  <section class="section" id="research">
+    <div class="section-label">The research perspective</div>
+    <h2>Three Words. One Integrated Architecture.</h2>
+    <p class="research-question"><strong>The research question</strong>How should AI act when human judgments diverge, yet a consequential decision still needs to be made?</p><p class="section-intro">A concise public entry point to the underlying, interconnected Athena governance functions.</p>
+    <div class="triad">
+      <article>
+        <h3>Numbers.</h3>
+        <p>Applicable Domain-Specific Checklists use 0–10 values, with N/A and UNKNOWN preserved as separate nonnumeric states.</p>
+      </article>
+      <article>
+        <h3>Reasons.</h3>
+        <p>Each participant's values, natural-language reasons, role, question-appropriate evidence and disagreements remain separately attributable throughout review.</p>
+      </article>
+      <article>
+        <h3>Boundaries.</h3>
+        <p>Authority, bounded Permission, threshold judgment, Path A/B/C and Runtime Enforcement govern AI participation and execution.</p>
+      </article>
+    </div>
+  </section>
 
-        <div class="statement">
-          <strong>Capability is not Permission.</strong>
-          Technical capability, model confidence, system access, prior success, or workflow inclusion do not by themselves create substantive decision authority.
+
+  <section class="section" id="athena-question">
+    <div class="section-label">THE RESEARCH QUESTION</div>
+    <h2>What Athena Addresses</h2>
+    <p class="section-intro">Athena uses approved Domain-Specific Checklists to preserve each contributor's 0 to 10 responses, N/A or UNKNOWN states, natural-language reasons, and disagreements. It then applies the established Authority, bounded Permission, question-level Threshold Judgment, decision paths, and Runtime Enforcement to consequential AI actions.</p>
+    <p class="version-line">Current architecture line: Athena Governance Architecture v0.3</p>
+    <div class="triad architecture-cards">
+      <article><h3>Individual Judgments and Reasons</h3><p>Approved Domain-Specific Checklists connect 0–10 responses and N/A or UNKNOWN states with each contributor's own reasons. Differences between participants are preserved for review without averaging them into a representative response.</p></article>
+      <article><h3>Authority → Permission</h3><p>Legitimate human or institutional Authority bounds case-specific AI Permission. The approved checklist and threshold evaluation determine the applicable decision path within that existing boundary.</p></article>
+      <article><h3>Decision Paths and Runtime Enforcement</h3><p>Path A permits bounded continuation, Path B supports targeted clarification and same-checklist re-evaluation, and Path C applies Runtime Enforcement and Authority Return. Every Path contributes to the Governance Record.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="publications">
+    <div class="section-label">Author-approved public research</div>
+    <h2>Position Paper &amp; Publication Record</h2>
+    <p class="section-intro">Architecture v0.3 and Position Paper v0.5 are distinct version lines. The current public research document is the author-approved Position Paper v0.5.</p>
+    <div class="research-grid">
+      <article>
+        <h3>Athena Governance Architecture: Numeric Checklists, Individual Judgment, and Bounded AI Participation</h3>
+        <p>Position Paper v0.5 · Author-Approved External Edition · Document dated December 10, 2026 · SungSoo In</p>
+        <div class="resourcelinks">
+          <a class="button outline" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/Athena_Position_Paper_v0.5.pdf">Read Position Paper v0.5</a>
+          <a class="button outline" href="https://github.com/Heomussi/Athena-Governance-Architecture">Project repository</a>
         </div>
-
-        <div class="button-row">
-          <a class="button" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/Athena_Position_Paper_v0.5.pdf">Read Position Paper v0.5</a>
-          <a class="button secondary" href="https://github.com/Heomussi/Athena-Governance-Architecture">GitHub Repository</a>
-          <a class="button secondary" href="#contact">Research &amp; Collaboration</a>
-          <a class="button secondary" href="https://www.linkedin.com/in/heoradish/">LinkedIn</a>
+      </article>
+      <article>
+        <h3>Research Provenance and Rights</h3>
+        <p>Historical editions, original attribution, publication chronology and the applicable rights policy.</p>
+        <div class="resourcelinks">
+          <a class="button outline" href="https://sites.google.com/view/aichaos/hcomp-2026/accepted-papers">AI CHAOS! accepted paper</a>
+          <a class="button outline" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/PUBLICATION_RECORD.md">Publication record</a>
+          <a class="button outline" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">Copyright</a>
+          <a class="button outline" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/IP_NOTICE.md">IP notice</a>
         </div>
-      </div>
-    </header>
+      </article>
+    </div>
+  </section>
 
-    <section>
-      <h2>What Athena Addresses</h2>
-      <p class="section-intro">Athena uses approved Domain-Specific Checklists to preserve each contributor's 0 to 10 responses, N/A or UNKNOWN states, natural-language reasons, and disagreements. It then applies the established Authority, bounded Permission, question-level Threshold Judgment, decision paths, and Runtime Enforcement to consequential AI actions.</p>
-      <span class="version-line">Current architecture line: Athena Governance Architecture v0.3</span>
 
-      <div class="grid-3">
-        <div class="card">
-          <h3>Authority → Permission</h3>
-          <p>Substantive Authority originates from legitimate human or institutional governance. AI Permission is bounded, case-specific, and cannot exceed the Authority Boundary.</p>
-        </div>
-        <div class="card">
-          <h3>Path A / Path B / Path C</h3>
-          <p>Path A preserves bounded automation, Path B seeks targeted clarification, and Path C applies the required Runtime Enforcement conditions followed by Authority Return when the AI must not continue as the substantive decision authority.</p>
-        </div>
-        <div class="card">
-          <h3>Runtime Enforcement</h3>
-          <p>Runtime Enforcement applies the output, execution, restriction, hold, expiration, or Authority Return conditions required by the selected Path. It does not select the Path, reinterpret Threshold Judgment, create Permission, or expand Permission.</p>
-        </div>
-      </div>
-    </section>
+  <section class="section" id="architecture">
+    <div class="section-label">INTEGRATED GOVERNANCE</div>
+    <h2>Integrated Governance Architecture</h2>
+    <p class="section-intro">Athena is one integrated Governance Architecture. The public flow below organizes the governance relationships described in Position Paper v0.5, with source pages available in each explanation.</p>
+    <p class="flow-hint">Explore the public governance overview below. Select a function box for its evidence-backed Position Paper summary.</p>
+    
+<div class="arch-diagram" role="group" aria-label="Athena governance overview, from authority and evaluation to Runtime Enforcement and Path A, B or C">
+ <p class="arch-interaction-tip">Select any box to read a concise source-backed explanation and open the corresponding Position Paper page.</p>
+ <div class="arch-stage"><div class="arch-stage-label">01 · AUTHORITY & SCOPE</div><div class="arch-sequence"><div class="arch-step"><button type="button" class="arch-node " data-athena-note="context" aria-haspopup="dialog" aria-label="Context &amp; Domain: open Position Paper explanation">Context &amp; Domain<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="authority-boundary" aria-haspopup="dialog" aria-label="Authority Boundary: open Position Paper explanation">Authority Boundary<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="authority" aria-haspopup="dialog" aria-label="Authority: open Position Paper explanation">Authority<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="permission" aria-haspopup="dialog" aria-label="Bounded AI Permission: open Position Paper explanation">Bounded AI Permission<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="governed-boundary" aria-haspopup="dialog" aria-label="Governed Boundary: open Position Paper explanation">Governed Boundary<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="arch-stage-note">Without valid initial Permission, the action remains outside Path A/B/C routing.</p></div><div class="arch-down" aria-hidden="true"><span></span></div><div class="arch-stage"><div class="arch-stage-label">02 · EVALUATION & PATH SELECTION</div><div class="arch-sequence"><div class="arch-step"><button type="button" class="arch-node " data-athena-note="checklist" aria-haspopup="dialog" aria-label="Applicable Checklist Evaluation: open Position Paper explanation">Applicable Checklist Evaluation<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="trigger" aria-haspopup="dialog" aria-label="Governance Trigger Evaluation: open Position Paper explanation">Governance Trigger Evaluation<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="three-part" aria-haspopup="dialog" aria-label="Three-Part Threshold: open Position Paper explanation">Three-Part Threshold<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" id="initial-threshold" class="arch-node " data-athena-note="threshold" aria-haspopup="dialog" aria-label="Threshold Judgment: open Position Paper explanation">Threshold Judgment<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="controller" aria-haspopup="dialog" aria-label="Decision Path Controller: open Position Paper explanation">Decision Path Controller<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="arch-stage-note">The evaluation basis is fixed before initial assessment. Governance Trigger Evaluation runs once, immediately after the initial checklist evaluation. <button type="button" class="arch-reference" data-athena-note="fixed-basis" aria-haspopup="dialog" aria-label="Fixed evaluation basis: open Position Paper explanation">Fixed evaluation basis<span class="node-hint" aria-hidden="true"> ⓘ</span></button></p></div><div class="arch-down" aria-hidden="true"><span></span></div><div class="arch-controller-centre"><button type="button" class="arch-node key-node" data-athena-note="enforcement" aria-haspopup="dialog" aria-label="Runtime Enforcement: open Position Paper explanation">Runtime Enforcement<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-fork" aria-hidden="true"><span class="fork-stem"></span><span class="fork-rail"></span><div class="fork-drops"><i></i><i></i><i></i></div></div>
+<div class="arch-path-grid" role="group" aria-label="Three alternative paths after Runtime Enforcement">
+ <div class="arch-branch-caption">ONE OF THREE ALTERNATIVE PATHS</div>
+ <article class="arch-path-card"><span class="path-eyebrow">PATH A</span>
+   <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="path-a" aria-haspopup="dialog" aria-label="Path A · Proceed: open Position Paper explanation">Path A · Proceed<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">Bounded continuation within valid Permission and safeguards.</p>
+ </article>
+ <article class="arch-path-card"><span class="path-eyebrow">PATH B</span>
+   <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="path-b" aria-haspopup="dialog" aria-label="Path B · Clarify: open Position Paper explanation">Path B · Clarify<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="clarification" aria-haspopup="dialog" aria-label="Authorized Clarification: open Position Paper explanation">Authorized Clarification<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="reapply" aria-haspopup="dialog" aria-label="Same-Basis Re-application: open Position Paper explanation">Same-Basis Re-application<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">Reapplied results return directly to Threshold Judgment and the Decision Path Controller.</p><a class="arch-return-link" href="#initial-threshold">↺ Return to Threshold Judgment and Path selection</a>
+ </article>
+ <article class="arch-path-card"><span class="path-eyebrow">PATH C</span>
+   <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="path-c" aria-haspopup="dialog" aria-label="Path C · Intervene: open Position Paper explanation">Path C · Intervene<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="authority-return" aria-haspopup="dialog" aria-label="Authority Return: open Position Paper explanation">Authority Return<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">Substantive decision-making returns to legitimate human or institutional governance; see the continuation diagram below.</p>
+ </article>
+</div>
+ <div class="arch-merge" aria-hidden="true"><div class="merge-stems"><i></i><i></i><i></i></div><span class="merge-rail"></span><span class="merge-drop"></span></div>
+ <div class="arch-record"><button type="button" class="arch-node record-node" data-athena-note="record" aria-haspopup="dialog" aria-label="Governance Record · All Paths: open Position Paper explanation">Governance Record · All Paths<span class="node-hint" aria-hidden="true">ⓘ</span></button><p>Every Path contributes to the append-only record; historical inputs and reasons retain their own attribution.</p></div>
+</div>
+    <div class="record-note"><strong>Every Path produces and extends an append-only Governance Record.</strong> The record preserves the consequential governance trajectory so later review can reconstruct why AI output or execution was allowed or constrained, why the unresolved matter was returned to legitimate human or institutional governance, and whether bounded AI participation was later restored through Controlled Re-entry.</div>
+    <div class="triad architecture-cards">
+      <article><h3>Path A</h3><p><strong>Proceed Within the Governed Boundary.</strong> Bounded AI output or execution may continue when the applicable checklist and approved threshold conditions support continuation within current Permission and the Governed Boundary.</p></article>
+      <article><h3>Path B</h3><p><strong>Targeted Information Expansion and Same-Checklist Re-evaluation.</strong> Path B supports targeted clarification of missing or conflicting information where Path A lacks support, no binding Path C condition applies, and a safe, limited check can provide the missing basis within existing Authority and Permission. The affected action remains held or restricted during clarification.</p></article>
+      <article><h3>Path C</h3><p><strong>Runtime Enforcement and Authority Return.</strong> Runtime Enforcement first holds, restricts, or blocks the affected action. Under the current conditions, Authority Return returns the unresolved matter to legitimate human or institutional governance, placing substantive judgment, recommendation, and execution in the affected scope under that governance.</p></article>
+    </div>
+  </section>
+  <section class="section" id="human-oversight">
+    <div class="section-label">HUMAN AUTHORITY AND OVERSIGHT</div>
+    <h2>Path C, Structured Human Deliberation, and Controlled Re-entry</h2>
+    <p class="section-intro">Runtime Enforcement applies the required Path C conditions. Under the current conditions, Authority Return returns the unresolved matter to legitimate human or institutional governance, placing substantive judgment, recommendation, and execution in the affected scope under that governance. The responsible human or institution determines the substantive decision and its reasons.</p>
+    <p class="flow-hint">After Authority Return, the same governed evaluation basis leads to candidate Paths and separately controlled re-entry.</p>
+    
+<div class="arch-diagram" role="group" aria-label="Path C human deliberation, same-basis re-evaluation and candidate Path A, B or C">
+ <div class="arch-stage"><div class="arch-stage-label">03 · HUMAN GOVERNANCE AFTER PATH C</div><div class="arch-sequence"><div class="arch-step"><button type="button" class="arch-node" data-athena-note="path-c" aria-haspopup="dialog" aria-label="Path C: open Position Paper explanation">Path C<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node" data-athena-note="enforcement" aria-haspopup="dialog" aria-label="Runtime Enforcement: open Position Paper explanation">Runtime Enforcement<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="authority-return" aria-haspopup="dialog" aria-label="Authority Return: open Position Paper explanation">Authority Return<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="human-deliberation" aria-haspopup="dialog" aria-label="Structured Human Deliberation: open Position Paper explanation">Structured Human Deliberation<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="human-inputs" aria-haspopup="dialog" aria-label="Human Inputs &amp; Evidence: open Position Paper explanation">Human Inputs &amp; Evidence<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div></div><div class="arch-down" aria-hidden="true"><span></span></div><div class="arch-stage"><div class="arch-stage-label">04 · RE-EVALUATION & CANDIDATE SELECTION</div><div class="arch-sequence"><div class="arch-step"><button type="button" class="arch-node " data-athena-note="reapply" aria-haspopup="dialog" aria-label="Same-Basis Re-application: open Position Paper explanation">Same-Basis Re-application<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="threshold" aria-haspopup="dialog" aria-label="Threshold Judgment: open Position Paper explanation">Threshold Judgment<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-step"><button type="button" class="arch-node " data-athena-note="controller" aria-haspopup="dialog" aria-label="Decision Path Controller: open Position Paper explanation">Decision Path Controller<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="arch-stage-note">Once the deliberation outcome is available and reapplication requirements are met, the same fixed checklist basis is reapplied. Relevant, authorized case updates may inform this evaluation cycle. Results proceed directly to Threshold Judgment and the Decision Path Controller.</p></div><div class="arch-down" aria-hidden="true"><span></span></div><div class="arch-controller-centre"><button type="button" class="arch-node key-node" data-athena-note="candidate-routing" aria-haspopup="dialog" aria-label="Candidate Path A / B / C: open Position Paper explanation">Candidate Path A / B / C<span class="node-hint" aria-hidden="true">ⓘ</span></button></div><div class="arch-fork" aria-hidden="true"><span class="fork-stem"></span><span class="fork-rail"></span><div class="fork-drops"><i></i><i></i><i></i></div></div>
+<div class="arch-path-grid" role="group" aria-label="Alternative Candidate Path A, B and C outcomes">
+ <div class="arch-branch-caption">THREE ALTERNATIVE CANDIDATE OUTCOMES</div>
+ <article class="arch-path-card"><span class="path-eyebrow">CANDIDATE A</span>
+ <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="candidate-a" aria-haspopup="dialog" aria-label="Candidate Path A: open Position Paper explanation">Candidate Path A<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="approval" aria-haspopup="dialog" aria-label="Separate Authority Approval: open Position Paper explanation">Separate Authority Approval<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="controlled-reentry" aria-haspopup="dialog" aria-label="Controlled Re-entry: open Position Paper explanation">Controlled Re-entry<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">New bounded Permission applies only after separate, verified approval; Runtime Enforcement remains applicable.</p></article>
+ <article class="arch-path-card"><span class="path-eyebrow">CANDIDATE B</span>
+ <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="candidate-b" aria-haspopup="dialog" aria-label="Candidate Path B: open Position Paper explanation">Candidate Path B<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="approval" aria-haspopup="dialog" aria-label="Separate Authority Approval: open Position Paper explanation">Separate Authority Approval<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="controlled-reentry" aria-haspopup="dialog" aria-label="Re-entry for Clarification Only: open Position Paper explanation">Re-entry for Clarification Only<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">Any new Permission is limited to authorized clarification and same-basis reapplication.</p></article>
+ <article class="arch-path-card"><span class="path-eyebrow">CANDIDATE C</span>
+ <div class="arch-chain"><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="candidate-c" aria-haspopup="dialog" aria-label="Candidate Path C: open Position Paper explanation">Candidate Path C<span class="node-hint" aria-hidden="true">ⓘ</span></button><div class="chain-arrow" aria-hidden="true">↓</div></div><div class="arch-chain-item"><button type="button" class="arch-node " data-athena-note="human-closure" aria-haspopup="dialog" aria-label="Further Human Review / Closure: open Position Paper explanation">Further Human Review / Closure<span class="node-hint" aria-hidden="true">ⓘ</span></button></div></div><p class="path-desc">Ineligible for re-entry review; no AI Permission is restored.</p></article>
+</div>
+ <div class="arch-note"><strong>Authority approval governs new Permission.</strong> For Candidate A/B, new bounded Permission requires receipt and verification of the Authority's separate, explicit approval. If approval is outstanding or refused, the returned state and action block continue. Candidate C remains within human governance.</div>
+ <p class="arch-stage-note">Human inputs and case updates retain their original sources, wording, and participant-specific reasons in the Governance Record. After closure, eligible material may support separately authorized comparisons or Controlled Learning. <a class="arch-return-link" href="#records">Explore case records and permitted later use</a></p>
+</div>
+    <div class="boundary-note"><strong>Controlled Re-entry requires separate, explicit approval.</strong> Candidate Path A or B requires explicit, bounded Controlled Re-entry approval before AI participation is restored. Candidate Path C leads to further human review or human-only closure without restored AI Permission.</div>
+  </section>
+  <section class="section" id="records">
+    <div class="section-label">GOVERNED RECORDS AND REVISIONS</div>
+    <h2>Governance Record, Controlled Learning, and Controlled Feedback and Revision Governance</h2>
+    <div class="triad architecture-cards">
+      <article><h3>Governance Record</h3><p>Every Path produces and extends an append-only Governance Record that preserves the relevant governance trajectory. Depending on the case, it may preserve evaluation, evidence, Path transitions, Authority Return, re-evaluation, implementation, outcomes, corrections, and other materially relevant states without silently overwriting earlier records. Source-attributed progress and closure updates remain linked to their original contributors, roles, accounts, and circumstances. Each participant's values, reasons, and later changes remain individually attributable.</p><div class="resourcelinks record-actions"><button type="button" class="button ghost" data-athena-note="record" aria-haspopup="dialog" aria-label="Read record explanation: open Position Paper explanation">Read record explanation<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div></article>
+      <article><h3>Controlled Learning</h3><p>Controlled Learning may use eligible public-source material and closed governed case material after separate review and authorization for the learning purpose, including applicable reuse rights, privacy and sensitivity, necessary de-identification, retention, and access requirements. Materials retain their original source and status. Active case material is excluded from long-term Controlled Learning. Results may inform future, distinct cases or observations for Controlled Feedback. The current case retains its own facts, fixed evaluation basis, Authority, and Permission. Learning outcomes do not create current Permission, automatic precedent, automatic model retraining, or automatic changes to the rules in use.</p><div class="resourcelinks record-actions"><button type="button" class="button ghost" data-athena-note="learning" aria-haspopup="dialog" aria-label="Read learning explanation: open Position Paper explanation">Read learning explanation<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div></article>
+      <article><h3>Controlled Feedback and Revision Governance</h3><p>Controlled Feedback records observations and where they arose. A person or institution decides whether to pursue a change and specifies its scope. Formal proposals undergo substantive human review and applicable testing, with approval from the Authority responsible for the change. Versioning and Change Control distinguishes approval, version assignment, Effective status, and Active status. Newly activated versions apply to evaluations that begin afterward; the connected evaluation already under way preserves its fixed checklist, evidence, judgments, and Path history. Historical Governance Records remain append-only.</p><div class="resourcelinks record-actions"><button type="button" class="button ghost" data-athena-note="feedback" aria-haspopup="dialog" aria-label="Read feedback explanation: open Position Paper explanation">Read feedback explanation<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div></article>
+    </div>
+    <div class="record-note">
+      <h3>Three Operational Case and Source Zones</h3>
+      <dl class="case-zones">
+        <div><dt>Public Source Incident Repository</dt><dd>Holds outside accounts while preserving their public origin and source status.</dd></div>
+        <div><dt>Active Athena Case Workspace</dt><dd>Holds responses, evidence, and records for authorized work on the current case, including attributable progress and closure updates.</dd></div>
+        <div><dt>Closed Governed Case Repository</dt><dd>Holds governed cases after closure, with personal or sensitive information removed or pseudonymized where appropriate. Later comparison or learning follows the eligibility and authorization requirements for that purpose.</dd></div>
+      </dl>
+      <div class="resourcelinks record-actions"><button type="button" class="button ghost" data-athena-note="case-zones" aria-haspopup="dialog" aria-label="Read case-zone explanation: open Position Paper explanation">Read case-zone explanation<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div>
+    </div>
+    <div class="record-note">
+      <h3>Governed Case Network</h3>
+      <p>The Governed Case Network supports separately authorized comparisons of eligible past cases. Comparable roles, questions, and scales support examination of changes in individual judgments and the reasons given. Minority positions and counterexamples remain visible. Frequency, magnitude, or similarity cannot establish a correct answer or determine recommendation rankings. Earlier question-level values, Paths, Permission, and human conclusions cannot be applied automatically to the current case.</p>
+      <div class="resourcelinks record-actions"><button type="button" class="button ghost" data-athena-note="case-network" aria-haspopup="dialog" aria-label="Read case-network explanation: open Position Paper explanation">Read case-network explanation<span class="node-hint" aria-hidden="true"> ⓘ</span></button></div>
+    </div>
+  </section>
+  <section class="section" id="engagement">
+    <div class="section-label">SELECTED WORK</div>
+    <h2>Research and Professional Engagement</h2>
+    <p class="section-intro">Selected external activities are listed for professional context. Participation, submission, or review work does not imply endorsement, certification, adoption, or validation of Athena by the relevant organization.</p>
+    <div class="engagement-list">
+      <article class="engagement"><h3>Expert Reviewer: JRS AI-Assisted Records Validation Pilot</h3><p>Completed expert review participation in an AI-assisted records validation program.</p></article>
+      <article class="engagement"><h3>Participant: AEGF Founding Circle</h3><p>Participation in the AEGF Founding Circle.</p></article>
+      <article class="engagement"><h3>Accepted and Presented Paper: AI CHAOS! Workshop at ACM HCOMP 2026</h3><p>Remote presentation, September 27, 2026: “Oversight Before Execution: Authority, Permission, and Risk-Proportionate Human Intervention in Athena Governance Architecture.” <a href="https://sites.google.com/view/aichaos/hcomp-2026/accepted-papers">Official accepted paper listing</a></p></article>
+    </div>
+  </section>
+  <section class="section" id="scope">
+    <div class="section-label">SCOPE AND RESEARCH STATUS</div>
+    <h2>Research Status and Public Scope</h2>
+    <p>Athena is being developed as an integrated AI governance architecture through independent research. The current architecture line is v0.3; the current author-approved public Position Paper is v0.5 (December 10, 2026).</p>
+    <p>The public research explains numeric Domain-Specific Checklists, individually preserved judgments and reasons, bounded Permission, governance decision paths, human deliberation, Runtime Enforcement, and governed records and revision. Implementation-specific operational validation remains pending.</p>
+    <p>Athena is designed to operate alongside the existing AI system whose actions it governs. Its public examples illustrate the design. Whether Runtime Enforcement consistently blocks an action when required remains to be tested in operational settings.</p>
+    <p>The diagrams and architecture explanations on this page follow the public scope of Position Paper v0.5. The linked paper provides the source for these descriptions.</p>
+    <p>Public research materials, author attribution, and rights information are available in the project repository. For research cooperation, technical evaluation, or licensing inquiries, contact the founder below.</p>
+  </section>
 
-    <section id="architecture">
-      <h2>Integrated Governance Architecture</h2>
-      <p class="section-intro">Athena is one integrated Governance Architecture. The public flow below presents the current architecture at a high level without disclosing controlled checklist content, threshold configurations, detailed Governance Record schemas, or implementation-specific controls.</p>
+  <section class="section" id="contact">
+    <div class="section-label">CONTACT</div>
+    <h2>Research &amp; Cooperation</h2>
+    <p class="section-intro">For inquiries regarding independent research, technical evaluation, and potential cooperation, please contact the project founder. Separate licensing inquiries and access to non-public implementation materials are handled under their respective authorization processes.</p>
+    <div class="resourcelinks" style="margin-top:20px">
+      <a class="button outline" href="mailto:kidssuin@gmail.com">kidssuin@gmail.com</a>
+      <a class="button outline" href="https://www.linkedin.com/in/heoradish/">LinkedIn</a>
+      <a class="button outline" href="https://github.com/Heomussi">GitHub</a>
+    </div>
+  </section>
 
-      <div class="single-flow" aria-label="Athena runtime governance flow">
-        <div class="flow-node">Authority Boundary</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Authority</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node accent">Permission</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Governed Boundary</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Applicable Checklist Evaluation</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Governance Trigger Evaluation</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Three-Part Threshold Architecture</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Threshold Judgment</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Decision Path Controller: Path A / B / C</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node accent">Runtime Enforcement</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node accent">Authorized Path-specific response</div>
-      </div>
+  <footer class="foot">
+    <span>© 2026 SungSoo In · Athena Governance Architecture</span>
+    <span>Publication-specific rights and earlier valid permissions: <a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">LICENSE</a></span>
+  </footer>
+</main>
 
-      <div class="record-note"><strong>Every Path produces and extends an append-only Governance Record.</strong> The record preserves the consequential governance trajectory so later review can reconstruct why AI output or execution was allowed or constrained, why the unresolved matter was returned to legitimate human or institutional governance, and whether bounded AI participation was later restored through Controlled Re-entry.</div>
+<dialog id="athena-info-dialog" class="athena-info-dialog" aria-labelledby="athena-dialog-title" aria-describedby="athena-dialog-description">
+ <div class="athena-dialog-header">
+  <div><span class="dialog-kicker">ATHENA · POSITION PAPER V0.5</span><h3 id="athena-dialog-title"></h3></div>
+  <button type="button" class="athena-dialog-close" id="athena-dialog-close" aria-label="Close explanation dialog">×</button>
+ </div>
+ <p id="athena-dialog-description"></p>
+ <div class="athena-dialog-source"><span id="athena-dialog-pages"></span><span>Author-approved public distribution · 8 pages</span></div>
+ <div class="athena-dialog-actions"><a id="athena-dialog-pdf" class="button primary" href="https://raw.githubusercontent.com/Heomussi/Athena-Governance-Architecture/main/Athena_Position_Paper_v0.5.pdf" target="_blank" rel="noopener noreferrer">Open cited PDF page ↗</a><a class="button ghost" href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/Athena_Position_Paper_v0.5.pdf" target="_blank" rel="noopener noreferrer">View source repository ↗</a></div>
+ <p class="dialog-caveat">The explanatory text is a paraphrase based on the public paper. PDF viewers may ignore the page fragment; in that case navigate to the page number shown above.</p>
+</dialog>
 
-      <div class="grid-3">
-        <div class="card path-card">
-          <h3>Path A</h3>
-          <p><strong>Proceed Within the Governed Boundary.</strong> Bounded AI output or execution may continue when the applicable checklist and approved threshold conditions support continuation within current Permission and the Governed Boundary.</p>
-        </div>
-        <div class="card path-card">
-          <h3>Path B</h3>
-          <p><strong>Targeted Information Expansion and Same-Checklist Re-evaluation.</strong> Path B supports targeted clarification where important information or evidence is missing or conflicting. It is not Authority Return.</p>
-        </div>
-        <div class="card path-card">
-          <h3>Path C</h3>
-          <p><strong>Runtime Enforcement and Authority Return.</strong> Runtime Enforcement applies the Path C hold, restriction, expiration, or prohibited-action conditions. Authority Return then ends the AI's substantive decision authority under the current conditions and returns the unresolved matter to legitimate human or institutional governance.</p>
-        </div>
-      </div>
-    </section>
+<script>
+(function(){
+ const stage=document.getElementById('athena-motion');
+ const replay=document.getElementById('motion-replay');
+ const pause=document.getElementById('motion-pause');
+ const svg=stage?.querySelector('svg');
+ if(!stage||!replay||!pause||!svg)return;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=false;
+ for(const path of svg.querySelectorAll('.draw')) path.style.setProperty('--ink-length',path.getTotalLength().toFixed(2)+'px');
+ const setPause=(v)=>{
+   paused=v;
+   stage.classList.toggle('is-paused',v);
+   if(typeof svg.pauseAnimations==='function'&&typeof svg.unpauseAnimations==='function'){
+     if(v)svg.pauseAnimations(); else svg.unpauseAnimations();
+   }
+   pause.setAttribute('aria-pressed',String(v));
+   pause.setAttribute('aria-label',v?'Resume Athena animation':'Pause Athena animation');
+   pause.textContent=v?'▶ Resume':'Ⅱ Pause';
+ };
+ const restart=(userStarted=false)=>{
+   stage.classList.remove('is-playing','is-paused');
+   if(userStarted)stage.classList.add('motion-user-started');
+   else if(reduce.matches)stage.classList.remove('motion-user-started');
+   if(typeof svg.setCurrentTime==='function')svg.setCurrentTime(0);
+   void stage.offsetWidth;
+   if(!reduce.matches||stage.classList.contains('motion-user-started'))stage.classList.add('is-playing');
+   const isAvailable=stage.classList.contains('is-playing');
+   replay.textContent=isAvailable?'↺ Replay intro':'▶ Play animation';
+   replay.setAttribute('aria-label',isAvailable?'Replay 10.3-second Athena logo intro':'Play 10.3-second Athena logo intro');
+   pause.disabled=!isAvailable;
+   setPause(false);
+ };
+ restart();
+ replay.addEventListener('click',()=>restart(true));
+ pause.addEventListener('click',()=>setPause(!paused));
+ if(typeof reduce.addEventListener==='function')reduce.addEventListener('change',()=>restart(false));
+})();
+</script>
 
-    <section>
-      <h2>Path C, Structured Human Deliberation, and Controlled Re-entry</h2>
-      <p class="section-intro">Path C does not ask a human to endorse an AI conclusion after the fact. Runtime Enforcement applies the required Path C conditions; Authority Return ends the AI's substantive decision authority under the current conditions and returns the unresolved matter to legitimate human or institutional governance.</p>
-
-      <div class="single-flow" aria-label="Athena Path C continuation flow">
-        <div class="flow-node accent">Path C</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Runtime Enforcement</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node accent">Authority Return</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Structured Human Deliberation</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Authorized Human Inputs and Evidence</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Same Applicable Checklist Re-application</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Threshold Judgment</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">Decision Path Controller</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node accent">Candidate Path A / B / C</div>
-      </div>
-
-      <div class="boundary-note"><strong>A candidate Path is not restored Permission.</strong> Candidate Path A or B requires explicit, bounded Controlled Re-entry approval before AI participation is restored. Candidate Path C leads to further human review or human-only closure without restored AI Permission.</div>
-    </section>
-
-    <section>
-      <h2>Governance Record, Controlled Learning, and Controlled Feedback and Revision Governance</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Governance Record</h3>
-          <p>Every Path produces and extends an append-only Governance Record that preserves the relevant governance trajectory. Depending on the case, it may preserve evaluation, evidence, Path transitions, Authority Return, re-evaluation, implementation, outcomes, corrections, and other materially relevant states without silently overwriting earlier records.</p>
-        </div>
-        <div class="card">
-          <h3>Controlled Learning</h3>
-          <p>Controlled Learning may use eligible public-source material and closed governed case material after separate review and authorization for the learning purpose, including applicable rights, privacy, retention and access requirements. Active case material is excluded. Learning outcomes do not create current Permission, automatic precedent or automatic model retraining.</p>
-        </div>
-        <div class="card">
-          <h3>Controlled Feedback and Revision Governance</h3>
-          <p>Feedback is not revision. AI may identify a possible governance gap or support analysis, but it cannot amend or activate governance. Under the current internal working specification, a formal improvement proposal must be human-authored or substantively human-modified, defined, and confirmed. Approved changes remain subject to governed Versioning and Change Control before traceable activation. Historical Governance Records are not silently overwritten.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="engagement">
-      <h2>Research and Professional Engagement</h2>
-      <p class="section-intro">Selected external activities are listed for professional context. Participation, submission, or review work does not imply endorsement, certification, adoption, or validation of Athena by the relevant organization.</p>
-
-      <div class="engagement-list">
-        <div class="engagement">
-          <div class="title">Expert Reviewer — JRS AI-Assisted Records Validation Pilot</div>
-          <div class="meta">Completed expert review participation in an AI-assisted records validation program.</div>
-        </div>
-        <div class="engagement">
-          <div class="title">Participant — AEGF Founding Circle</div>
-          <div class="meta">Participation in the AEGF Founding Circle.</div>
-        </div>
-        <div class="engagement">
-          <div class="title">Accepted and presented paper — AI CHAOS! Workshop at ACM HCOMP 2026</div>
-          <div class="meta">Remote presentation, September 27, 2026: “Oversight Before Execution: Authority, Permission, and Risk-Proportionate Human Intervention in Athena Governance Architecture.” <a href="https://sites.google.com/view/aichaos/hcomp-2026">Official workshop page</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Research Status and Public Scope</h2>
-      <p>Athena is being developed as an integrated AI governance architecture through independent research. The current architecture line is v0.3; the current author-approved public Position Paper is v0.5 (December 10, 2026).</p>
-      <p>The public research explains numeric Domain-Specific Checklists, individually preserved judgments and reasons, bounded Permission, governance decision paths, human deliberation, Runtime Enforcement, and governed records and revision. Implementation-specific operational validation remains pending.</p>
-      <p>Applying Athena within a domain requires legitimate human or institutional Authority, relevant evidence, safeguards, and appropriate testing. Athena governs AI participation and decision processes. An AI model or agent, universal moral authority, universal substantive checklist, and blanket human-approval requirement for every AI output fall outside its defined scope. The project does not claim guaranteed prevention of harm or error or independently validated production deployment. This portfolio does not provide a legal opinion, certification, or compliance mark.</p>
-      <p>The public release contains approved research and architecture descriptions. Detailed checklist questions, protected Critical Question materials, numerical threshold configurations, detailed Governance Record schemas, organization-specific configurations, implementation prompts, software interfaces, and controlled testing assets remain outside this release and require separate authorization for disclosure.</p>
-      <p>Public research materials, author attribution, and rights information are available in the project repository. For research collaboration, technical evaluation, or licensing inquiries, contact the founder below.</p>
-    </section>
-
-    <section id="contact">
-      <h2>Researcher</h2>
-      <div class="researcher">
-        <div>
-          <p><strong>SungSoo In</strong></p>
-          <p>AI Governance Architect · Independent Researcher</p>
-          <p>Founder, Athena Governance Architecture</p>
-          <p>Republic of Korea</p>
-        </div>
-        <div class="links">
-          <a href="mailto:kidssuin@gmail.com">kidssuin@gmail.com</a>
-          <a href="https://www.linkedin.com/in/heoradish/">LinkedIn</a>
-          <a href="https://github.com/Heomussi">GitHub</a>
-          <a href="https://github.com/Heomussi/Athena-Governance-Architecture">Athena Repository</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>© 2026 SungSoo In. All Rights Reserved.</p>
-      <p>Public portfolio for independent AI governance research, authorship, and professional engagement.</p>
-      <p><a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/LICENSE">Copyright and licensing</a> · <a href="https://github.com/Heomussi/Athena-Governance-Architecture/blob/main/IP_NOTICE.md">Intellectual property and B2B inquiries</a></p>
-    </footer>
-  </main>
+<script>
+/* Source-based node descriptions; all page numbers refer to the official 8-page distribution copy. */
+(()=>{
+  'use strict';
+  const NOTES={
+  "context": {
+    "title": "Context & Domain Identification",
+    "pages": [
+      3
+    ],
+    "summary": "The proposed action, its target, purpose, and domain establish the context for evaluation. A material change in action, authority basis, domain, or scope can require a new evaluation boundary."
+  },
+  "authority-boundary": {
+    "title": "Authority Boundary",
+    "pages": [
+      3
+    ],
+    "summary": "Identifies who may legitimately decide or delegate in this matter. The boundary is established before case-specific AI Permission is evaluated."
+  },
+  "authority": {
+    "title": "Authority",
+    "pages": [
+      1,
+      3
+    ],
+    "summary": "Legitimate human or institutional Authority determines who may authorize the proposed action. AI participation proceeds only within separately valid, bounded Permission authorized by that Authority."
+  },
+  "permission": {
+    "title": "Bounded AI Permission",
+    "pages": [
+      1,
+      3
+    ],
+    "summary": "AI Permission is specific to an action, target, scope, and period. An action without valid initial Permission stays outside Path A/B/C routing.",
+    "linkPage": 3
+  },
+  "governed-boundary": {
+    "title": "Governed Boundary",
+    "pages": [
+      3
+    ],
+    "summary": "Defines the purpose, limits, and safeguards within which the AI may exercise valid Permission. Runtime enforcement verifies these conditions for consequential actions."
+  },
+  "fixed-basis": {
+    "title": "Fixed Evaluation Basis",
+    "pages": [
+      3
+    ],
+    "summary": "Before the first substantive evaluation, the applicable checklist set, versions, and configuration are verified and fixed. Multiple applicable domains form one basis for a single Path decision."
+  },
+  "checklist": {
+    "title": "Applicable Checklist Evaluation",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "summary": "An approved Domain-Specific Checklist uses question-specific 0–10 reference points, with N/A and UNKNOWN as distinct nonnumeric states. Every contributor’s own response, role, and reasons remain attributable. Applicable responses and case evidence are evaluated using the fixed checklist basis."
+  },
+  "trigger": {
+    "title": "Governance Trigger Evaluation",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "summary": "Runs once immediately after the initial applicable-checklist evaluation, identifying issues such as uncertainty, missing evidence, and authority limits. Reapplication proceeds directly to Threshold Judgment without rerunning this initial trigger evaluation."
+  },
+  "three-part": {
+    "title": "Three-Part Threshold Architecture",
+    "pages": [
+      3
+    ],
+    "summary": "Separates question-level numeric results, N/A/UNKNOWN handling, and Priority/Critical Question behavior. Values on different questions cannot offset or be averaged into one result. Cross-condition rules require prior approval, testing, versioning, and activation."
+  },
+  "threshold": {
+    "title": "Threshold Judgment",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "summary": "Applies the fixed, approved question-level and threshold rules to the current evidence. A valid evidence-supported positive Critical response requires Path C. Re-evaluation uses the same fixed checklist basis before a new judgment."
+  },
+  "controller": {
+    "title": "Decision Path Controller",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "summary": "Selects the applicable Path A/B/C from the Threshold Judgment. A Path selection does not grant AI Permission. The controller is used again after same-basis reapplication."
+  },
+  "enforcement": {
+    "title": "Runtime Enforcement",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "summary": "Independently checks the selected Path, current AI participation status, valid Permission, and required safeguards before a consequential action. It permits, restricts, holds, or blocks the affected action as the approved conditions require, including after re-entry."
+  },
+  "path-a": {
+    "title": "Path A · Governed Continuation",
+    "pages": [
+      4
+    ],
+    "summary": "Allows bounded AI participation or execution only within current Permission and the Governed Boundary. Before each consequential action, Runtime Enforcement verifies the required conditions and holds or blocks actions whose conditions cannot be verified."
+  },
+  "path-b": {
+    "title": "Path B · Limited Clarification",
+    "pages": [
+      4
+    ],
+    "summary": "Requires evidence that Path A is unsupported, no binding Path C condition applies, and safe limited clarification is possible within existing Authority and Permission. Runtime Enforcement holds or restricts the affected action while the AI seeks only authorized information."
+  },
+  "path-c": {
+    "title": "Path C · Authority Return",
+    "pages": [
+      4
+    ],
+    "summary": "Applies when binding protections require intervention or continued substantive AI participation is unsupported and eligible clarification cannot supply the basis. Runtime Enforcement first holds, restricts, or blocks the affected action; Authority Return follows."
+  },
+  "clarification": {
+    "title": "Authorized Clarification",
+    "pages": [
+      4
+    ],
+    "summary": "Path B seeks specified missing or conflicting information only within existing Permission. After new information arrives, the same fixed checklist set, versions and configuration are reapplied; results go directly to Threshold Judgment."
+  },
+  "reapply": {
+    "title": "Same-Basis Checklist Re-application",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "summary": "Reapplication verifies that the checklist set, versions, and configuration match the fixed evaluation basis. A mismatch is recorded in the Governance Record, and the re-evaluation result is excluded from the Path decision. Once the applicable reapplication requirements are met, conforming results proceed directly to Threshold Judgment and the Decision Path Controller."
+  },
+  "authority-return": {
+    "title": "Authority Return",
+    "pages": [
+      4,
+      5
+    ],
+    "summary": "After Path C Runtime Enforcement holds, restricts, or blocks the affected action, Authority Return returns the unresolved matter to legitimate human or institutional governance. Substantive judgment, recommendation, and execution in the returned scope are placed under that governance. AI information support within that scope requires separate Permission."
+  },
+  "human-deliberation": {
+    "title": "Structured Human Deliberation",
+    "pages": [
+      5
+    ],
+    "summary": "The relevant people and legitimate Authority consider the unresolved matter in their respective roles. Their explanations, evidence, objections, uncertainties and lack of agreement remain separately attributable under Minimum Reason-Capture."
+  },
+  "human-inputs": {
+    "title": "Authorized Human Inputs and Evidence",
+    "pages": [
+      5,
+      6,
+      7
+    ],
+    "summary": "Preserves human-provided statements and case updates on progress, actions taken, unresolved issues, and closure. Each contributor's original wording, checklist values, reasons, source, role, time, and scope remain attributable, with later updates linked to earlier records. Relevant, authorized information supports reapplication of the same evaluation-fixed checklist set, versions, and configuration when reapplication requirements are met. AI assistance within the returned scope requires separate Permission and remains limited to information support. After closure, eligible case material may support governed comparisons or Controlled Learning under the separate review and authorization requirements for each purpose.",
+    "linkPage": 6
+  },
+  "candidate-routing": {
+    "title": "Candidate Path Selection",
+    "pages": [
+      5
+    ],
+    "summary": "Following structured human deliberation and the same fixed-basis reapplication, Threshold Judgment and the Decision Path Controller produce a Candidate Path A, B or C. The relevant Authority receives the candidate and its grounds, uncertainties and dissent; the candidate grants no Permission."
+  },
+  "candidate-a": {
+    "title": "Candidate Path A",
+    "pages": [
+      5
+    ],
+    "summary": "Following deliberation and same-basis reapplication, Candidate A is reported to the Authority with its grounds, uncertainty and dissent. It establishes eligibility for an explicit separate re-entry review, not restored Permission."
+  },
+  "candidate-b": {
+    "title": "Candidate Path B",
+    "pages": [
+      5
+    ],
+    "summary": "Candidate B is reported separately with its grounds and remaining limits. Any newly approved Permission covers only authorized clarification and reapplication; candidate selection alone restores no AI participation."
+  },
+  "candidate-c": {
+    "title": "Candidate Path C",
+    "pages": [
+      5
+    ],
+    "summary": "Candidate C is ineligible for AI re-entry review. The unresolved matter remains under human or institutional governance for further review or Human-Only Closure."
+  },
+  "approval": {
+    "title": "Separate Explicit Authority Approval",
+    "pages": [
+      5
+    ],
+    "summary": "For Candidate A/B, the responsible Authority receives the proposed action, scope, conditions, and evidence. New bounded Permission requires receipt and verification of a separate, explicit approval; otherwise the returned state and action block remain."
+  },
+  "controlled-reentry": {
+    "title": "Controlled Re-entry",
+    "pages": [
+      5
+    ],
+    "summary": "After verified Authority approval, the newly bounded Permission limits the restored participation to approved action, subject, scope, period and safeguards. Runtime Enforcement applies again. Candidate B limits re-entry to clarification and reapplication."
+  },
+  "human-closure": {
+    "title": "Further Human Review / Human-Only Closure",
+    "pages": [
+      5
+    ],
+    "summary": "A Candidate C outcome remains under legitimate human or institutional governance. It proceeds to further human review or Human-Only Closure without restoring AI Permission."
+  },
+  "record": {
+    "title": "Governance Record",
+    "pages": [
+      6
+    ],
+    "summary": "Maintains an append-only case history linking Permission, the fixed checklist, each participant’s answers and reasons, selected Paths, Runtime Enforcement, Authority Return, and any re-entry decisions. Later evidence and corrections remain separately attributable rather than overwriting earlier records."
+  },
+  "learning": {
+    "title": "Controlled Learning",
+    "pages": [
+      6,
+      7
+    ],
+    "summary": "Eligible public-source material and closed governed case material may support Controlled Learning after separate review and authorization for that learning purpose. Checks cover reuse rights, privacy and sensitivity, necessary de-identification, retention, and access. Materials retain their original source and status. Active case material is excluded from long-term Controlled Learning. Results may inform future, distinct cases or observations for Controlled Feedback. The current case retains its own facts, fixed evaluation basis, Authority, and Permission. Learning results cannot automatically retrain the AI, create current Permission or automatic precedent, or change the rules in use.",
+    "linkPage": 7
+  },
+  "feedback": {
+    "title": "Controlled Feedback and Revision Governance",
+    "pages": [
+      7
+    ],
+    "summary": "Controlled Feedback records observations and where they arose. A person or institution decides whether to pursue a change and specifies its scope. Formal proposals undergo substantive human review and applicable testing, with approval from the Authority responsible for the change. Approval, version assignment, Effective status, and Active status remain distinct. Newly activated versions apply to evaluations that begin afterward; the connected evaluation already under way preserves its fixed checklist, evidence, judgments, and Path history."
+  },
+  "case-zones": {
+    "title": "Three Operational Case and Source Zones",
+    "pages": [
+      6,
+      7
+    ],
+    "summary": "The Public Source Incident Repository holds outside accounts and preserves their public origin. The Active Athena Case Workspace holds responses, evidence, and records for authorized work on the current case. The Closed Governed Case Repository holds governed cases after closure, with personal or sensitive information removed or pseudonymized where appropriate. Later comparisons or Controlled Learning require the separate eligibility review and authorization applicable to that purpose. Active case material is excluded from long-term Controlled Learning."
+  },
+  "case-network": {
+    "title": "Governed Case Network",
+    "pages": [
+      6,
+      7
+    ],
+    "summary": "The Governed Case Network supports separately authorized comparisons of eligible past cases. Comparable roles, questions, and scales support examination of changes in individual judgments and the reasons given. Minority positions and counterexamples remain visible. Comparisons may inform a future, distinct case or observations for Controlled Feedback. Frequency, magnitude, or similarity cannot establish a correct answer or determine recommendation rankings. Earlier question-level values, Paths, Permission, and human conclusions cannot be applied automatically to the current case."
+  }
+};
+  const PDF='https://raw.githubusercontent.com/Heomussi/Athena-Governance-Architecture/main/Athena_Position_Paper_v0.5.pdf';
+  const dlg=document.getElementById('athena-info-dialog');
+  const close=document.getElementById('athena-dialog-close');
+  const title=document.getElementById('athena-dialog-title');
+  const desc=document.getElementById('athena-dialog-description');
+  const pages=document.getElementById('athena-dialog-pages');
+  const link=document.getElementById('athena-dialog-pdf');
+  if(!dlg||!close||!title||!desc||!pages||!link)return;
+  let previousFocus=null;
+  function showNote(key){
+    const note=NOTES[key];
+    if(!note)return;
+    previousFocus=document.activeElement;
+    title.textContent=note.title;
+    desc.textContent=note.summary;
+    pages.textContent='Position Paper v0.5 · '+note.pages.map(p=>'p.'+p).join(' · ');
+    const primaryPage=note.linkPage ?? note.pages[0];
+    link.href=PDF+'#page='+primaryPage;
+    link.setAttribute('aria-label','Open Position Paper v0.5 at page '+primaryPage+' in a new tab');
+    if(typeof dlg.showModal==='function')dlg.showModal();
+    else dlg.setAttribute('open','');
+    close.focus();
+  }
+  document.querySelectorAll('[data-athena-note]').forEach(el=>el.addEventListener('click',()=>showNote(el.dataset.athenaNote)));
+  function closeNote(){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open');}
+  close.addEventListener('click',closeNote);
+  dlg.addEventListener('click',e=>{
+    if(e.target!==dlg)return;
+    const bounds=dlg.getBoundingClientRect();
+    const outside=e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom;
+    if(outside)closeNote();
+  });
+  dlg.addEventListener('close',()=>{if(previousFocus&&previousFocus.isConnected)previousFocus.focus();});
+})();
+</script>
 </body>
 </html>
